@@ -1,0 +1,213 @@
+.admin-sidebar {
+
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    width:260px;
+
+    height:100vh;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #020617,
+        #1e3a8a,
+        #7c3aed
+    );
+
+
+    color:white;
+
+    padding:25px 15px;
+
+
+    z-index:1000;
+
+
+}
+
+
+
+.admin-logo{
+
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+
+}
+
+
+.admin-logo h2{
+
+
+    font-size:22px;
+
+    letter-spacing:1px;
+
+}
+
+
+
+
+
+.admin-sidebar nav{
+
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+
+}
+
+
+
+
+
+.admin-sidebar a{
+
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+
+    padding:14px 18px;
+
+
+    color:white;
+
+    text-decoration:none;
+
+
+    border-radius:12px;
+
+
+    transition:.3s;
+
+
+}
+
+
+
+
+
+.admin-sidebar a:hover,
+
+
+.admin-sidebar a.active{
+
+
+    background:rgba(255,255,255,.2);
+
+
+}
+
+
+
+
+
+.admin-sidebar svg{
+
+
+    font-size:20px;
+
+
+}
+
+
+
+
+/* TABLETTE */
+
+
+@media(max-width:900px){
+
+
+.admin-sidebar{
+
+
+    width:80px;
+
+    padding:20px 10px;
+
+
+}
+
+
+
+.admin-logo h2{
+
+
+    font-size:0;
+
+
+}
+
+
+
+.admin-sidebar a{
+
+
+    justify-content:center;
+
+    padding:15px;
+
+
+}
+
+
+
+.admin-sidebar a svg{
+
+
+    font-size:25px;
+
+
+}
+
+
+
+.admin-sidebar a{
+
+
+    font-size:0;
+
+}
+
+
+
+}
+
+
+
+
+
+/* TELEPHONE */
+
+
+@media(max-width:600px){
+
+
+.admin-sidebar{
+
+
+    transform:translateX(-100%);
+
+
+}
+
+
+}

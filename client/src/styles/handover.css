@@ -1,0 +1,167 @@
+/* ==========================
+   POINTS DE REMISE KARTA
+========================== */
+
+
+.points-list{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:25px;
+
+    margin-top:30px;
+
+}
+
+
+
+
+
+.point-card{
+
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:25px;
+
+
+    box-shadow:
+
+    0 15px 35px rgba(0,0,0,.08);
+
+
+    transition:.3s;
+
+}
+
+
+
+.point-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+
+
+.point-card h2{
+
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+
+    color:#1e3a8a;
+
+
+}
+
+
+
+.point-card p{
+
+
+    color:#475569;
+
+    line-height:1.6;
+
+
+}
+
+
+
+.point-card button{
+
+
+    width:100%;
+
+
+    margin-top:20px;
+
+
+    padding:14px;
+
+
+    border:none;
+
+
+    border-radius:15px;
+
+
+    background:
+
+    linear-gradient(
+
+        135deg,
+
+        #2563eb,
+
+        #7c3aed
+
+    );
+
+
+    color:white;
+
+
+    font-weight:bold;
+
+
+    cursor:pointer;
+
+
+}
+
+
+
+.point-card button:hover{
+
+
+    transform:translateY(-3px);
+
+
+}
+
+
+
+
+@media(max-width:1000px){
+
+
+.points-list{
+
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+
+}
+
+
+
+}
+
+
+
+@media(max-width:600px){
+
+
+.points-list{
+
+
+    grid-template-columns:1fr;
+
+
+}
+
+
+
+}

@@ -1,0 +1,410 @@
+* {
+    box-sizing: border-box;
+}
+
+/* =====================================
+   PAGE NOTIFICATIONS KARTA
+===================================== */
+
+.notifications-page {
+
+    min-height: 100vh;
+
+    padding: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #eef2ff
+        );
+
+}
+
+
+/* =====================================
+   EN-TÊTE
+===================================== */
+
+.notifications-header {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 25px;
+
+    margin-bottom: 30px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.08);
+
+}
+
+
+.notifications-header h1 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin: 0;
+
+    color: #1e3a8a;
+
+    font-size: 32px;
+
+}
+
+
+.notifications-header h1 svg {
+
+    color: #7c3aed;
+
+    font-size: 36px;
+
+}
+
+
+.notifications-header p {
+
+    margin-top: 10px;
+
+    color: #64748b;
+
+    line-height: 1.6;
+
+}
+
+
+/* =====================================
+   LISTE
+===================================== */
+
+.notifications-list {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(300px, 1fr)
+        );
+
+    gap: 25px;
+
+}
+
+
+/* =====================================
+   CARTE NOTIFICATION
+===================================== */
+
+.notification-card {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.08);
+
+    border-left: 5px solid #cbd5e1;
+
+    transition: .3s;
+
+}
+
+
+.notification-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.12);
+
+}
+
+
+/* =====================================
+   NOTIFICATION NON LUE
+===================================== */
+
+.notification-card.unread {
+
+    border-left: 5px solid #7c3aed;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f5f3ff
+        );
+
+}
+
+
+.notification-card.unread h3 {
+
+    color: #2563eb;
+
+}
+
+
+/* =====================================
+   TITRE
+===================================== */
+
+.notification-card h3 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #475569;
+
+    margin-top: 0;
+
+    margin-bottom: 15px;
+
+}
+
+
+.notification-card h3 svg {
+
+    color: #22c55e;
+
+}
+
+
+/* =====================================
+   MESSAGE
+===================================== */
+
+.notification-card p {
+
+    color: #334155;
+
+    line-height: 1.7;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* =====================================
+   DATE
+===================================== */
+
+.notification-card small {
+
+    display: block;
+
+    color: #94a3b8;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* =====================================
+   BOUTON
+===================================== */
+
+.notification-card button {
+
+    border: none;
+
+    padding: 12px 18px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+
+.notification-card button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(37,99,235,.25);
+
+}
+
+
+/* =====================================
+   AUCUNE NOTIFICATION
+===================================== */
+
+.no-notifications {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.07);
+
+}
+
+
+/* =====================================
+   RESPONSIVE TABLETTE
+===================================== */
+
+@media(max-width:900px) {
+
+    .notifications-page {
+
+        padding: 25px;
+
+    }
+
+    .notifications-list {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
+
+@media(max-width:600px) {
+
+    .notifications-page {
+
+        padding: 15px;
+
+    }
+
+
+    .notifications-header {
+
+        padding: 22px;
+
+        border-radius: 18px;
+
+    }
+
+
+    .notifications-header h1 {
+
+        font-size: 24px;
+
+    }
+
+
+    .notifications-header h1 svg {
+
+        font-size: 28px;
+
+    }
+
+
+    .notifications-header p {
+
+        font-size: 14px;
+
+    }
+
+
+    .notification-card {
+
+        padding: 20px;
+
+        border-radius: 18px;
+
+    }
+
+
+    .notification-card h3 {
+
+        font-size: 16px;
+
+    }
+
+
+    .notification-card p {
+
+        font-size: 14px;
+
+    }
+
+
+    .notification-card button {
+
+        width: 100%;
+
+        padding: 13px;
+
+    }
+
+}
+
+
+/* =====================================
+   TRÈS PETITS ÉCRANS
+===================================== */
+
+@media(max-width:380px) {
+
+    .notifications-page {
+
+        padding: 10px;
+
+    }
+
+
+    .notifications-header {
+
+        padding: 18px;
+
+    }
+
+
+    .notifications-header h1 {
+
+        font-size: 21px;
+
+    }
+
+
+    .notification-card {
+
+        padding: 17px;
+
+    }
+
+}

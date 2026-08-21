@@ -1,0 +1,331 @@
+/* ==========================
+   NAVBAR KARTA
+========================== */
+
+.navbar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 75px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    /* Important : évite que le padding agrandisse la navbar */
+    box-sizing: border-box;
+
+    padding: 0 35px;
+
+    background: linear-gradient(
+        135deg,
+        #020617,
+        #1e3a8a,
+        #7c3aed
+    );
+
+    color: white;
+
+    z-index: 900;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ==========================
+   PARTIE GAUCHE
+========================== */
+
+.navbar-left {
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    min-width: 0;
+}
+
+
+/* ==========================
+   BOUTON MENU
+========================== */
+
+.menu-btn {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    border: none;
+
+    color: white;
+
+    font-size: 22px;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.menu-btn:hover {
+    background: white;
+
+    color: #2563eb;
+}
+
+
+/* ==========================
+   LOGO
+========================== */
+
+.logo {
+    font-size: 30px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    color: white;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================
+   LIENS NAVIGATION
+========================== */
+
+.nav-links {
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    flex-shrink: 0;
+}
+
+
+.nav-links a {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 10px 15px;
+
+    border-radius: 12px;
+
+    transition: 0.3s;
+
+    white-space: nowrap;
+}
+
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* ==========================
+   BOUTON DÉCONNEXION
+========================== */
+
+.logout-btn {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px 18px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #ef4444;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    transition: 0.3s;
+}
+
+
+.logout-btn:hover {
+    background: #dc2626;
+}
+
+
+/* ==========================
+   TABLETTES
+========================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .navbar-left {
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-links a {
+        padding: 9px 10px;
+    }
+
+    .logout-btn {
+        padding: 10px 12px;
+    }
+
+}
+
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        height: 65px;
+
+        padding: 0 15px;
+    }
+
+
+    .navbar-left {
+        gap: 10px;
+    }
+
+
+    .menu-btn {
+        width: 40px;
+        height: 40px;
+
+        font-size: 19px;
+
+        border-radius: 10px;
+    }
+
+
+    .logo {
+        font-size: 24px;
+
+        letter-spacing: 1.5px;
+    }
+
+
+    .nav-links {
+        gap: 5px;
+    }
+
+
+    /* On garde uniquement les icônes sur petit écran */
+    .nav-links a,
+    .logout-btn {
+        width: 40px;
+        height: 40px;
+
+        padding: 0;
+
+        gap: 0;
+
+        border-radius: 10px;
+
+        font-size: 0;
+    }
+
+
+    .nav-links a svg,
+    .logout-btn svg {
+        font-size: 18px;
+    }
+
+
+    .logout-btn {
+        background: #ef4444;
+    }
+
+}
+
+
+/* ==========================
+   TRÈS PETITS ÉCRANS
+========================== */
+
+@media (max-width: 450px) {
+
+    .navbar {
+        padding: 0 10px;
+    }
+
+
+    .navbar-left {
+        gap: 7px;
+    }
+
+
+    .logo {
+        font-size: 21px;
+    }
+
+
+    .nav-links {
+        gap: 4px;
+    }
+
+
+    .nav-links a,
+    .logout-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+
+    .nav-links a svg,
+    .logout-btn svg {
+        font-size: 16px;
+    }
+
+
+    .menu-btn {
+        width: 36px;
+        height: 36px;
+
+        font-size: 17px;
+    }
+
+}

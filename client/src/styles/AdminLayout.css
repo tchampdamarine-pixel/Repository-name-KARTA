@@ -1,0 +1,57 @@
+.admin-layout {
+
+    display:flex;
+    min-height:100vh;
+    background:#f8fafc;
+
+}
+
+
+/* CONTENU ADMIN */
+
+.admin-content {
+
+    flex:1;
+
+    margin-left:260px;
+
+    padding:30px;
+
+    transition:.3s;
+
+}
+
+
+
+
+/* TABLETTE */
+
+@media(max-width:900px){
+
+    .admin-content{
+
+        margin-left:80px;
+
+        padding:20px;
+
+    }
+
+}
+
+
+
+/* TELEPHONE */
+
+@media(max-width:600px){
+
+
+    .admin-content{
+
+        margin-left:0;
+
+        padding:15px;
+
+    }
+
+
+}

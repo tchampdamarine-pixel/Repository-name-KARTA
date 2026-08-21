@@ -1,0 +1,470 @@
+/* ==========================
+ADMIN DASHBOARD KARTA
+========================== */
+
+
+.admin-dashboard{
+
+    padding:30px;
+
+    min-height:100vh;
+
+    background:#f8fafc;
+
+}
+
+
+/* HEADER */
+
+.admin-header{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    margin-bottom:30px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.08);
+
+}
+
+
+.admin-header h1{
+
+    color:#1e3a8a;
+
+    font-size:32px;
+
+    margin-bottom:10px;
+
+}
+
+
+.admin-header p{
+
+    color:#64748b;
+
+}
+
+
+
+
+/* CARTES STATISTIQUES */
+
+.admin-cards{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:25px;
+
+}
+
+
+
+.admin-card{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:25px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+
+
+.admin-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+
+
+.admin-card svg{
+
+    font-size:40px;
+
+    color:#7c3aed;
+
+}
+
+
+
+.admin-card h3{
+
+    color:#64748b;
+
+    font-size:16px;
+
+    margin-bottom:10px;
+
+}
+
+
+
+.admin-card strong{
+
+    font-size:35px;
+
+    color:#111827;
+
+}
+
+
+
+
+/* TABLEAU */
+
+.recent-documents{
+
+    margin-top:35px;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.08);
+
+    overflow-x:auto;
+
+}
+
+
+.recent-documents h2{
+
+    color:#1e3a8a;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.recent-documents table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+
+
+.recent-documents th{
+
+    background:#1e3a8a;
+
+    color:white;
+
+    padding:15px;
+
+    text-align:left;
+
+}
+
+
+
+.recent-documents td{
+
+    padding:15px;
+
+    border-bottom:
+    1px solid #e5e7eb;
+
+}
+
+
+
+/* TABLETTE */
+
+@media(max-width:1000px){
+
+
+.admin-cards{
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+}
+
+
+}
+
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+
+.admin-dashboard{
+
+    padding:15px;
+
+}
+
+
+
+.admin-header{
+
+    padding:20px;
+
+}
+
+
+
+.admin-header h1{
+
+    font-size:24px;
+
+}
+
+
+
+.admin-cards{
+
+    grid-template-columns:1fr;
+
+}
+
+
+
+.admin-card{
+
+    padding:20px;
+
+}
+
+
+
+.admin-card strong{
+
+    font-size:28px;
+
+}
+
+
+
+.recent-documents{
+
+    padding:15px;
+
+}
+
+
+
+.recent-documents table{
+
+    min-width:700px;
+
+}
+
+
+}
+/* ==========================
+   MATCHES ADMIN
+========================== */
+
+
+.matches-list{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:25px;
+
+}
+
+
+
+
+.matches-list .admin-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+
+
+.matches-list h2{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:#1e3a8a;
+
+    font-size:20px;
+
+}
+
+
+
+.matches-list p{
+
+    color:#475569;
+
+    line-height:1.6;
+
+}
+
+
+
+
+
+/* ==========================
+   REPORTS
+========================== */
+
+
+.admin-cards{
+
+
+display:grid;
+
+
+grid-template-columns:
+repeat(4,1fr);
+
+
+gap:25px;
+
+
+}
+
+
+
+
+
+.admin-stats .icon{
+
+    color:#7c3aed;
+
+    font-size:35px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+
+
+/* ==========================
+   RESPONSIVE MATCHES + REPORTS
+========================== */
+
+
+@media(max-width:1000px){
+
+
+.matches-list{
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+}
+
+
+
+.admin-stats{
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+}
+
+
+}
+
+
+
+
+@media(max-width:600px){
+
+
+.matches-list{
+
+    grid-template-columns:1fr;
+
+}
+
+
+
+.admin-stats{
+
+    grid-template-columns:1fr;
+
+}
+
+
+
+}
+@media(max-width:1000px){
+
+
+.admin-cards{
+
+
+grid-template-columns:
+repeat(2,1fr);
+
+
+}
+
+
+}
+
+
+@media(max-width:600px){
+
+
+.admin-cards{
+
+
+grid-template-columns:1fr;
+
+
+}
+
+
+
+.recent-documents table{
+
+
+font-size:14px;
+
+
+}
+
+
+}

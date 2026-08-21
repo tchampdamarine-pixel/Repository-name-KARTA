@@ -1,0 +1,242 @@
+/* ==========================
+   SIDEBAR UTILISATEUR KARTA
+========================== */
+
+.sidebar {
+    position: fixed;
+    top: 75px;
+    left: 0;
+    height: calc(100vh - 75px);
+    width: 260px;
+
+    background: #111827;
+    color: white;
+
+    z-index: 1000;
+
+    transition: width 0.3s ease;
+
+    /* IMPORTANT :
+       permet de faire défiler le menu */
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+/* ==========================
+   SIDEBAR OUVERTE
+========================== */
+
+.sidebar.open {
+    width: 260px;
+}
+
+
+/* ==========================
+   SIDEBAR FERMÉE
+========================== */
+
+.sidebar.closed {
+    width: 0;
+}
+
+
+/* ==========================
+   LOGO
+========================== */
+
+.sidebar-logo {
+    padding: 25px;
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+}
+
+.sidebar-logo h2 {
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+
+/* ==========================
+   MENU
+========================== */
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px;
+
+    gap: 10px;
+
+    /* Important pour que le bas reste accessible */
+    padding-bottom: 30px;
+}
+
+
+/* ==========================
+   LIENS
+========================== */
+
+.sidebar-menu a,
+.logout-sidebar {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 15px;
+
+    min-height: 50px;
+
+    box-sizing: border-box;
+
+    border-radius: 12px;
+
+    color: white;
+
+    text-decoration: none;
+
+    background: none;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.2s ease;
+}
+
+
+/* ==========================
+   HOVER / ACTIVE
+========================== */
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* ==========================
+   DÉCONNEXION
+========================== */
+
+.logout-sidebar {
+    width: 100%;
+
+    font-family: inherit;
+
+    text-align: left;
+}
+
+.logout-sidebar:hover {
+    background: #dc2626;
+}
+
+
+/* ==========================
+   BADGE NOTIFICATIONS
+========================== */
+
+.sidebar-menu a {
+    position: relative;
+}
+
+
+.sidebar-notification-badge {
+    margin-left: auto;
+
+    min-width: 22px;
+    height: 22px;
+
+    padding: 0 6px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ef4444;
+
+    color: white;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    box-sizing: border-box;
+}
+
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        top: 65px;
+
+        height: calc(100vh - 65px);
+
+        width: 0;
+
+        box-shadow: 5px 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+
+    .sidebar.open {
+        width: 240px;
+    }
+
+
+    .sidebar-menu {
+        padding: 15px;
+
+        gap: 8px;
+    }
+
+
+    .sidebar-menu a,
+    .logout-sidebar {
+        padding: 13px;
+
+        min-height: 48px;
+
+        font-size: 14px;
+    }
+
+
+    .sidebar-logo {
+        padding: 20px;
+    }
+}
+
+
+/* ==========================
+   TRÈS PETITS ÉCRANS
+========================== */
+
+@media (max-width: 400px) {
+
+    .sidebar.open {
+        width: 220px;
+    }
+
+    .sidebar-menu {
+        padding: 12px;
+    }
+
+}

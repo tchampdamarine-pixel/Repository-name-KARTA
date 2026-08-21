@@ -1,0 +1,339 @@
+/* ==========================
+   DASHBOARD UTILISATEUR KARTA
+========================== */
+
+
+.dashboard {
+
+    padding:30px;
+
+    min-height:100vh;
+
+    background:#f8fafc;
+
+}
+
+
+
+/* ==========================
+   HEADER
+========================== */
+
+
+.dashboard-header {
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    margin-bottom:30px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.08);
+
+}
+
+
+.dashboard-header h1 {
+
+    color:#1e3a8a;
+
+    font-size:32px;
+
+    margin-bottom:10px;
+
+}
+
+
+.dashboard-header p {
+
+    color:#64748b;
+
+    font-size:16px;
+
+}
+
+
+
+/* ==========================
+   CARTES STATISTIQUES
+========================== */
+
+
+.stats {
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:25px;
+
+}
+
+
+
+.card {
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:25px;
+
+    text-decoration:none;
+
+    color:#111827;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.08);
+
+    transition:.3s;
+
+}
+
+
+
+.card:hover {
+
+    transform:translateY(-5px);
+
+}
+
+
+
+.card h3 {
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:#1e3a8a;
+
+    font-size:18px;
+
+}
+
+
+
+.card svg {
+
+    font-size:30px;
+
+    color:#7c3aed;
+
+}
+
+
+
+.card h1 {
+
+    font-size:40px;
+
+    margin:20px 0;
+
+    color:#111827;
+
+}
+
+
+
+.card p {
+
+    color:#64748b;
+
+}
+
+
+
+/* ==========================
+   ACTIONS RAPIDES
+========================== */
+
+
+.recent {
+
+    margin-top:40px;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.08);
+
+}
+
+
+
+.recent h2 {
+
+    color:#1e3a8a;
+
+    margin-bottom:25px;
+
+}
+
+
+
+.actions {
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+.action-btn {
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    padding:15px 25px;
+
+    border-radius:15px;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+
+
+.action-btn:hover {
+
+    transform:translateY(-3px);
+
+}
+
+
+
+/* ==========================
+   TABLETTE
+========================== */
+
+
+@media(max-width:1100px){
+
+
+    .stats {
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+
+}
+
+
+
+
+/* ==========================
+   MOBILE
+========================== */
+
+
+@media(max-width:700px){
+
+
+    .dashboard {
+
+        padding:15px;
+
+    }
+
+
+
+    .dashboard-header {
+
+        padding:20px;
+
+    }
+
+
+
+    .dashboard-header h1 {
+
+        font-size:24px;
+
+    }
+
+
+
+    .stats {
+
+        grid-template-columns:1fr;
+
+    }
+
+
+
+    .card {
+
+        padding:20px;
+
+    }
+
+
+
+    .card h1 {
+
+        font-size:32px;
+
+    }
+
+
+
+    .recent {
+
+        padding:20px;
+
+    }
+
+
+
+    .actions {
+
+        flex-direction:column;
+
+    }
+
+
+
+    .action-btn {
+
+        width:100%;
+
+    }
+
+
+}
