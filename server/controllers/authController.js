@@ -85,9 +85,13 @@ exports.register = (req,res)=>{
 
 // CONNEXION
 
+// CONNEXION
+
 exports.login = (req, res) => {
 
     const { email, password } = req.body;
+
+    console.log("LOGIN :", email);
 
     if (!email || !password) {
         return res.status(400).json({
@@ -98,11 +102,10 @@ exports.login = (req, res) => {
     User.findByEmail(email, (err, result) => {
 
         if (err) {
-            console.error("Erreur recherche utilisateur :", err);
+            console.error("ERREUR MYSQL LOGIN :", err);
 
             return res.status(500).json({
-                message: "Erreur serveur",
-                error: err.message
+                message: "Erreur lors de la recherche de l'utilisateur"
             });
         }
 
@@ -117,17 +120,25 @@ exports.login = (req, res) => {
         bcrypt.compare(password, user.password, (err, same) => {
 
             if (err) {
-                console.error("Erreur bcrypt :", err);
+                console.error("ERREUR BCRYPT :", err);
 
                 return res.status(500).json({
-                    message: "Erreur lors de la vérification du mot de passe",
-                    error: err.message
+                    message: "Erreur lors de la vérification du mot de passe"
                 });
             }
 
             if (!same) {
                 return res.status(401).json({
                     message: "Mot de passe incorrect"
+                });
+            }
+
+            if (!process.env.JWT_SECRET) {
+
+                console.error("ERREUR : JWT_SECRET MANQUANT");
+
+                return res.status(500).json({
+                    message: "JWT_SECRET non configuré sur le serveur"
                 });
             }
 
@@ -152,8 +163,6 @@ exports.login = (req, res) => {
                     id: user.id,
                     nom: user.nom,
                     prenom: user.prenom,
-                    email: user.email,
-                    telephone: user.telephone,
                     role: user.role
                 }
 
