@@ -1,0 +1,59 @@
+{
+  "navbar": {
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "logout": "Logout"
+  },
+
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "lostDocuments": "Lost documents",
+    "foundDocuments": "Found documents",
+    "search": "Search",
+    "matches": "My matches",
+    "recovery": "Recovery",
+    "validateRecovery": "Validate handover",
+    "notifications": "Notifications",
+    "profile": "Profile",
+    "logout": "Logout"
+  },
+
+  "dashboard": {
+    "welcome": "Welcome",
+    "defaultUser": "User",
+    "description": "Easily find your official documents with KARTA.",
+    "lostDocuments": "Lost documents",
+    "foundDocuments": "Found documents",
+    "matches": "Matches",
+    "notifications": "Notifications",
+    "consult": "View",
+    "quickActions": "Quick actions",
+    "declareLoss": "Report a lost document",
+    "declareFound": "Report a found document",
+    "search": "Search"
+  },
+    "lostDocument": {
+  "title": "Report a lost document",
+  "description": "Report your lost document to make it easier to recover.",
+  "documentType": "Document type",
+  "chooseType": "Choose a type",
+  "documentNumber": "Document number",
+  "documentNumberPlaceholder": "Document number",
+  "lossPlace": "Place of loss",
+  "lossPlacePlaceholder": "Where the document was lost",
+  "lossDate": "Date of loss",
+  "descriptionLabel": "Description",
+  "descriptionPlaceholder": "Additional information",
+  "submit": "Report loss",
+  "success": "Loss report successfully registered.",
+  "error": "Error while saving."
+    },
+  
+
+  "common": {
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "french": "French",
+    "english": "English"
+  }
+}

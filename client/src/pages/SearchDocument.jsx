@@ -20,7 +20,7 @@ import "../styles/search.css";
 function SearchDocument() {
 
     // =====================================
-    // Recherche
+    // RECHERCHE
     // =====================================
 
     const [formData, setFormData] = useState({
@@ -37,7 +37,7 @@ function SearchDocument() {
 
 
     // =====================================
-    // Récupération
+    // RECUPERATION
     // =====================================
 
     const [showRecovery, setShowRecovery] = useState(false);
@@ -59,7 +59,7 @@ function SearchDocument() {
 
 
     // =====================================
-    // Charger les points de remise
+    // CHARGER LES POINTS DE REMISE
     // =====================================
 
     useEffect(() => {
@@ -109,7 +109,7 @@ function SearchDocument() {
 
 
     // =====================================
-    // Modifier recherche
+    // MODIFIER LA RECHERCHE
     // =====================================
 
     const handleChange = (e) => {
@@ -126,7 +126,24 @@ function SearchDocument() {
 
 
     // =====================================
-    // Modifier récupération
+    // EFFACER UN CHAMP DE RECHERCHE
+    // =====================================
+
+    const clearField = (fieldName) => {
+
+        setFormData((previousData) => ({
+
+            ...previousData,
+
+            [fieldName]: ""
+
+        }));
+
+    };
+
+
+    // =====================================
+    // MODIFIER LA RECUPERATION
     // =====================================
 
     const handleRecoveryChange = (e) => {
@@ -143,7 +160,24 @@ function SearchDocument() {
 
 
     // =====================================
-    // Rechercher
+    // EFFACER UN CHAMP DE RECUPERATION
+    // =====================================
+
+    const clearRecoveryField = (fieldName) => {
+
+        setRecoveryData((previousData) => ({
+
+            ...previousData,
+
+            [fieldName]: ""
+
+        }));
+
+    };
+
+
+    // =====================================
+    // RECHERCHER
     // =====================================
 
     const handleSearch = async (e) => {
@@ -151,9 +185,13 @@ function SearchDocument() {
         e.preventDefault();
 
         setResult(null);
+
         setMessage("");
+
         setShowRecovery(false);
+
         setRecoveryMessage("");
+
 
         try {
 
@@ -192,7 +230,7 @@ function SearchDocument() {
 
 
     // =====================================
-    // Demande de récupération
+    // DEMANDE DE RECUPERATION
     // =====================================
 
     const handleRecoverySubmit = async (e) => {
@@ -270,7 +308,7 @@ function SearchDocument() {
 
 
     // =====================================
-    // Affichage
+    // AFFICHAGE
     // =====================================
 
     return (
@@ -278,9 +316,9 @@ function SearchDocument() {
         <div className="search-container">
 
 
-            {/* ================================= */}
-            {/* HEADER */}
-            {/* ================================= */}
+            {/* =====================================
+                HEADER
+            ===================================== */}
 
             <div className="search-header">
 
@@ -303,14 +341,17 @@ function SearchDocument() {
             </div>
 
 
-            {/* ================================= */}
-            {/* FORMULAIRE RECHERCHE */}
-            {/* ================================= */}
+            {/* =====================================
+                FORMULAIRE RECHERCHE
+            ===================================== */}
 
             <form
                 className="search-form"
                 onSubmit={handleSearch}
             >
+
+
+                {/* TYPE */}
 
                 <label>
 
@@ -319,52 +360,81 @@ function SearchDocument() {
                 </label>
 
 
-                <select
+                <div className="input-with-clear">
 
-                    name="type"
+                    <select
 
-                    value={formData.type}
+                        name="type"
 
-                    onChange={handleChange}
+                        value={formData.type}
 
-                >
+                        onChange={handleChange}
 
-                    <option value="">
+                    >
 
-                        Tous les types
+                        <option value="">
 
-                    </option>
+                            Tous les types
 
-
-                    <option value="Carte Nationale d'Identité">
-
-                        Carte Nationale d'Identité
-
-                    </option>
+                        </option>
 
 
-                    <option value="Passeport">
+                        <option value="Carte Nationale d'Identité">
 
-                        Passeport
+                            Carte Nationale d'Identité
 
-                    </option>
-
-
-                    <option value="Permis de conduire">
-
-                        Permis de conduire
-
-                    </option>
+                        </option>
 
 
-                    <option value="Carte d'étudiant">
+                        <option value="Passeport">
 
-                        Carte d'étudiant
+                            Passeport
 
-                    </option>
+                        </option>
 
-                </select>
 
+                        <option value="Permis de conduire">
+
+                            Permis de conduire
+
+                        </option>
+
+
+                        <option value="Carte d'étudiant">
+
+                            Carte d'étudiant
+
+                        </option>
+
+                    </select>
+
+
+                    {formData.type && (
+
+                        <button
+
+                            type="button"
+
+                            className="clear-field-btn"
+
+                            onClick={() =>
+                                clearField("type")
+                            }
+
+                            aria-label="Effacer le type"
+
+                        >
+
+                            ×
+
+                        </button>
+
+                    )}
+
+                </div>
+
+
+                {/* NUMERO */}
 
                 <label>
 
@@ -373,22 +443,51 @@ function SearchDocument() {
                 </label>
 
 
-                <input
+                <div className="input-with-clear">
 
-                    type="text"
+                    <input
 
-                    name="number"
+                        type="text"
 
-                    value={formData.number}
+                        name="number"
 
-                    onChange={handleChange}
+                        value={formData.number}
 
-                    placeholder="Entrer le numéro du document"
+                        onChange={handleChange}
 
-                    required
+                        placeholder="Entrer le numéro du document"
 
-                />
+                        required
 
+                    />
+
+
+                    {formData.number && (
+
+                        <button
+
+                            type="button"
+
+                            className="clear-field-btn"
+
+                            onClick={() =>
+                                clearField("number")
+                            }
+
+                            aria-label="Effacer le numéro"
+
+                        >
+
+                            ×
+
+                        </button>
+
+                    )}
+
+                </div>
+
+
+                {/* BOUTON RECHERCHE */}
 
                 <button type="submit">
 
@@ -401,12 +500,11 @@ function SearchDocument() {
             </form>
 
 
-            {/* ================================= */}
-            {/* MESSAGE */}
-            {/* ================================= */}
+            {/* =====================================
+                MESSAGE
+            ===================================== */}
 
-            {
-                message &&
+            {message && (
 
                 <p className="message">
 
@@ -414,15 +512,14 @@ function SearchDocument() {
 
                 </p>
 
-            }
+            )}
 
 
-            {/* ================================= */}
-            {/* RESULTAT */}
-            {/* ================================= */}
+            {/* =====================================
+                RESULTAT
+            ===================================== */}
 
-            {
-                result &&
+            {result && (
 
                 <div className="result-card">
 
@@ -474,16 +571,18 @@ function SearchDocument() {
                     </p>
 
 
-                    {/* ================================= */}
-                    {/* WHATSAPP */}
-                    {/* ================================= */}
+                    {/* =====================================
+                        WHATSAPP
+                    ===================================== */}
 
-                    {
-                        result.telephone &&
+                    {result.telephone && (
 
                         <a
 
-                            href={`https://wa.me/${result.telephone.replace(/^0/, "237")}?text=${encodeURIComponent(
+                            href={`https://wa.me/${result.telephone.replace(
+                                /^0/,
+                                "237"
+                            )}?text=${encodeURIComponent(
                                 `Bonjour, je vous contacte via KARTA concernant le document ${result.document_number} que vous avez retrouvé.`
                             )}`}
 
@@ -499,15 +598,14 @@ function SearchDocument() {
 
                         </a>
 
-                    }
+                    )}
 
 
-                    {/* ================================= */}
-                    {/* SMS */}
-                    {/* ================================= */}
+                    {/* =====================================
+                        SMS
+                    ===================================== */}
 
-                    {
-                        result.telephone &&
+                    {result.telephone && (
 
                         <a
 
@@ -523,12 +621,12 @@ function SearchDocument() {
 
                         </a>
 
-                    }
+                    )}
 
 
-                    {/* ================================= */}
-                    {/* DEMANDE RECUPERATION */}
-                    {/* ================================= */}
+                    {/* =====================================
+                        DEMANDE RECUPERATION
+                    ===================================== */}
 
                     <button
 
@@ -549,12 +647,11 @@ function SearchDocument() {
                     </button>
 
 
-                    {/* ================================= */}
-                    {/* FORMULAIRE RECUPERATION */}
-                    {/* ================================= */}
+                    {/* =====================================
+                        FORMULAIRE RECUPERATION
+                    ===================================== */}
 
-                    {
-                        showRecovery &&
+                    {showRecovery && (
 
                         <form
 
@@ -566,12 +663,15 @@ function SearchDocument() {
 
                         >
 
+
                             <h3>
 
                                 Demande de récupération
 
                             </h3>
 
+
+                            {/* DATE */}
 
                             <label>
 
@@ -582,24 +682,55 @@ function SearchDocument() {
                             </label>
 
 
-                            <input
+                            <div className="input-with-clear">
 
-                                type="date"
+                                <input
 
-                                name="recovery_date"
+                                    type="date"
 
-                                value={
-                                    recoveryData.recovery_date
-                                }
+                                    name="recovery_date"
 
-                                onChange={
-                                    handleRecoveryChange
-                                }
+                                    value={
+                                        recoveryData.recovery_date
+                                    }
 
-                                required
+                                    onChange={
+                                        handleRecoveryChange
+                                    }
 
-                            />
+                                    required
 
+                                />
+
+
+                                {recoveryData.recovery_date && (
+
+                                    <button
+
+                                        type="button"
+
+                                        className="clear-field-btn"
+
+                                        onClick={() =>
+                                            clearRecoveryField(
+                                                "recovery_date"
+                                            )
+                                        }
+
+                                        aria-label="Effacer la date"
+
+                                    >
+
+                                        ×
+
+                                    </button>
+
+                                )}
+
+                            </div>
+
+
+                            {/* HEURE */}
 
                             <label>
 
@@ -610,24 +741,55 @@ function SearchDocument() {
                             </label>
 
 
-                            <input
+                            <div className="input-with-clear">
 
-                                type="time"
+                                <input
 
-                                name="recovery_time"
+                                    type="time"
 
-                                value={
-                                    recoveryData.recovery_time
-                                }
+                                    name="recovery_time"
 
-                                onChange={
-                                    handleRecoveryChange
-                                }
+                                    value={
+                                        recoveryData.recovery_time
+                                    }
 
-                                required
+                                    onChange={
+                                        handleRecoveryChange
+                                    }
 
-                            />
+                                    required
 
+                                />
+
+
+                                {recoveryData.recovery_time && (
+
+                                    <button
+
+                                        type="button"
+
+                                        className="clear-field-btn"
+
+                                        onClick={() =>
+                                            clearRecoveryField(
+                                                "recovery_time"
+                                            )
+                                        }
+
+                                        aria-label="Effacer l'heure"
+
+                                    >
+
+                                        ×
+
+                                    </button>
+
+                                )}
+
+                            </div>
+
+
+                            {/* POINT DE REMISE */}
 
                             <label>
 
@@ -638,64 +800,96 @@ function SearchDocument() {
                             </label>
 
 
-                            <select
+                            <div className="input-with-clear">
 
-                                name="handover_point_id"
+                                <select
 
-                                value={
-                                    recoveryData.handover_point_id
-                                }
+                                    name="handover_point_id"
 
-                                onChange={
-                                    handleRecoveryChange
-                                }
+                                    value={
+                                        recoveryData.handover_point_id
+                                    }
 
-                                required
+                                    onChange={
+                                        handleRecoveryChange
+                                    }
 
-                            >
+                                    required
 
-                                <option value="">
+                                >
 
-                                    Choisir un point
+                                    <option value="">
 
-                                </option>
-
-
-                                {
-                                    loadingPoints ?
-
-                                    <option>
-
-                                        Chargement...
+                                        Choisir un point
 
                                     </option>
 
-                                    :
 
-                                    handoverPoints.map(
-                                        (point) => (
+                                    {loadingPoints ? (
 
-                                            <option
+                                        <option>
 
-                                                key={point.id}
+                                            Chargement...
 
-                                                value={point.id}
+                                        </option>
 
-                                            >
+                                    ) : (
 
-                                                {point.name}
-                                                {" - "}
-                                                {point.address}
+                                        handoverPoints.map(
+                                            (point) => (
 
-                                            </option>
+                                                <option
 
+                                                    key={point.id}
+
+                                                    value={point.id}
+
+                                                >
+
+                                                    {point.name}
+
+                                                    {" - "}
+
+                                                    {point.address}
+
+                                                </option>
+
+                                            )
                                         )
-                                    )
 
-                                }
+                                    )}
 
-                            </select>
+                                </select>
 
+
+                                {recoveryData.handover_point_id && (
+
+                                    <button
+
+                                        type="button"
+
+                                        className="clear-field-btn"
+
+                                        onClick={() =>
+                                            clearRecoveryField(
+                                                "handover_point_id"
+                                            )
+                                        }
+
+                                        aria-label="Effacer le point de remise"
+
+                                    >
+
+                                        ×
+
+                                    </button>
+
+                                )}
+
+                            </div>
+
+
+                            {/* ENVOYER */}
 
                             <button
                                 type="submit"
@@ -708,8 +902,7 @@ function SearchDocument() {
                             </button>
 
 
-                            {
-                                recoveryMessage &&
+                            {recoveryMessage && (
 
                                 <p className="recovery-message">
 
@@ -717,15 +910,15 @@ function SearchDocument() {
 
                                 </p>
 
-                            }
+                            )}
 
                         </form>
 
-                    }
+                    )}
 
                 </div>
 
-            }
+            )}
 
         </div>
 

@@ -7,37 +7,33 @@ import Navbar from "./Navbar";
 import "../styles/layout.css";
 
 
-function Layout(){
+function Layout() {
 
-
-    const [isOpen,setIsOpen] = useState(true);
-
+    const [isOpen, setIsOpen] = useState(true);
 
 
     const toggleSidebar = () => {
 
-        setIsOpen(!isOpen);
+        setIsOpen((previousState) => !previousState);
 
     };
-
 
 
     return (
 
         <div className="layout">
 
-
-            <Sidebar 
+            <Sidebar
                 isOpen={isOpen}
+                toggleSidebar={toggleSidebar}
             />
-
 
 
             <div className="main-content">
 
-
-                <Navbar 
+                <Navbar
                     toggleSidebar={toggleSidebar}
+                    isOpen={isOpen}
                 />
 
 
@@ -47,9 +43,7 @@ function Layout(){
 
                 </main>
 
-
             </div>
-
 
         </div>
 

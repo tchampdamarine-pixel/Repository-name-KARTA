@@ -1,56 +1,22 @@
 import axios from "axios";
 
-
-
 const api = axios.create({
-
-    baseURL:"http://localhost:5000/api"
-
+    baseURL: "http://localhost:5000/api"
 });
 
-
-
-
-
-// =====================================
-// Ajout automatique du token JWT
-// =====================================
-
 api.interceptors.request.use(
-
-    (config)=>{
-
-
+    (config) => {
         const token = localStorage.getItem("token");
 
-
-
-        if(token){
-
-            config.headers.Authorization =
-            `Bearer ${token}`;
-
+        if (token) {
+            config.headers.Authorization = `Bearer ${token}`;
         }
 
-
-
         return config;
-
-
     },
-
-    (error)=>{
-
-
+    (error) => {
         return Promise.reject(error);
-
-
     }
-
 );
-
-
-
-
 
 export default api;

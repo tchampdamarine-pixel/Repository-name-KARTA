@@ -193,7 +193,6 @@ function Notifications() {
 
                 <div className="notification-counter">
 
-                    <FaBell />
 
                     <strong>
 

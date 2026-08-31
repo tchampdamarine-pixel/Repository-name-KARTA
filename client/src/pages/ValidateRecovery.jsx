@@ -22,6 +22,17 @@ function ValidateRecovery() {
 
 
     // =====================================
+    // EFFACER LE CODE
+    // =====================================
+
+    const clearCode = () => {
+
+        setCode("");
+
+    };
+
+
+    // =====================================
     // VALIDER LA REMISE
     // =====================================
 
@@ -151,7 +162,6 @@ function ValidateRecovery() {
                 </div>
 
 
-
                 {/* =====================================
                     FORMULAIRE
                 ===================================== */}
@@ -171,26 +181,59 @@ function ValidateRecovery() {
                     </label>
 
 
-                    <input
+                    {/* =====================================
+                        CHAMP AVEC CROIX
+                    ===================================== */}
 
-                        type="text"
+                    <div className="validate-input-wrapper">
 
-                        value={code}
+                        <input
 
-                        onChange={(e) =>
-                            setCode(
-                                e.target.value.toUpperCase()
-                            )
-                        }
+                            type="text"
 
-                        placeholder="Exemple : KR-192568"
+                            value={code}
 
-                        maxLength="20"
+                            onChange={(e) =>
+                                setCode(
+                                    e.target.value.toUpperCase()
+                                )
+                            }
 
-                        required
+                            placeholder="Exemple : KR-192568"
 
-                    />
+                            maxLength="20"
 
+                            required
+
+                        />
+
+
+                        {code && (
+
+                            <button
+
+                                type="button"
+
+                                className="validate-clear-btn"
+
+                                onClick={clearCode}
+
+                                aria-label="Effacer le code"
+
+                            >
+
+                                ×
+
+                            </button>
+
+                        )}
+
+                    </div>
+
+
+                    {/* =====================================
+                        BOUTON VALIDATION
+                    ===================================== */}
 
                     <button
 
@@ -199,7 +242,6 @@ function ValidateRecovery() {
                         disabled={loading}
 
                     >
-
 
                         <FaCheckCircle />
 
@@ -218,7 +260,6 @@ function ValidateRecovery() {
 
 
                 </form>
-
 
 
                 {/* =====================================
@@ -272,3 +313,4 @@ function ValidateRecovery() {
 
 
 export default ValidateRecovery;
+

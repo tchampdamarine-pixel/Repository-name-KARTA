@@ -7,27 +7,33 @@ import {
 
 import "../styles/settings.css";
 
-function Settings(){
+
+function Settings() {
 
 
-    const [settings,setSettings] = useState({
+    const [settings, setSettings] = useState({
 
-        appName:"KRATA",
+        appName: "KRATA",
 
-        email:"contact@krata.com",
+        email: "contact@krata.com",
 
-        notifications:true
+        notifications: true
 
     });
 
 
+    // =====================================
+    // MODIFIER UN CHAMP
+    // =====================================
 
+    const handleChange = (e) => {
 
-
-    const handleChange = (e)=>{
-
-
-        const {name,value,type,checked}=e.target;
+        const {
+            name,
+            value,
+            type,
+            checked
+        } = e.target;
 
 
         setSettings({
@@ -35,21 +41,37 @@ function Settings(){
             ...settings,
 
             [name]:
-            type === "checkbox"
-            ? checked
-            : value
+                type === "checkbox"
+                    ? checked
+                    : value
 
         });
-
 
     };
 
 
+    // =====================================
+    // EFFACER UN CHAMP
+    // =====================================
+
+    const clearField = (fieldName) => {
+
+        setSettings({
+
+            ...settings,
+
+            [fieldName]: ""
+
+        });
+
+    };
 
 
+    // =====================================
+    // ENREGISTRER
+    // =====================================
 
-    const saveSettings = (e)=>{
-
+    const saveSettings = (e) => {
 
         e.preventDefault();
 
@@ -61,12 +83,12 @@ function Settings(){
             "Paramètres enregistrés"
         );
 
-
     };
 
 
-
-
+    // =====================================
+    // AFFICHAGE
+    // =====================================
 
     return (
 
@@ -82,10 +104,12 @@ function Settings(){
             </h1>
 
 
-
-
             <form onSubmit={saveSettings}>
 
+
+                {/* =====================================
+                    NOM DE L'APPLICATION
+                ===================================== */}
 
                 <div>
 
@@ -94,23 +118,51 @@ function Settings(){
                     </label>
 
 
-                    <input
+                    <div className="settings-input-wrapper">
 
-                        type="text"
+                        <input
 
-                        name="appName"
+                            type="text"
 
-                        value={settings.appName}
+                            name="appName"
 
-                        onChange={handleChange}
+                            value={settings.appName}
 
-                    />
+                            onChange={handleChange}
+
+                        />
+
+
+                        {settings.appName && (
+
+                            <button
+
+                                type="button"
+
+                                className="settings-clear-btn"
+
+                                onClick={() =>
+                                    clearField("appName")
+                                }
+
+                                aria-label="Effacer le nom de l'application"
+
+                            >
+
+                                ×
+
+                            </button>
+
+                        )}
+
+                    </div>
 
                 </div>
 
 
-
-
+                {/* =====================================
+                    EMAIL
+                ===================================== */}
 
                 <div>
 
@@ -119,26 +171,53 @@ function Settings(){
                     </label>
 
 
-                    <input
+                    <div className="settings-input-wrapper">
 
-                        type="email"
+                        <input
 
-                        name="email"
+                            type="email"
 
-                        value={settings.email}
+                            name="email"
 
-                        onChange={handleChange}
+                            value={settings.email}
 
-                    />
+                            onChange={handleChange}
+
+                        />
+
+
+                        {settings.email && (
+
+                            <button
+
+                                type="button"
+
+                                className="settings-clear-btn"
+
+                                onClick={() =>
+                                    clearField("email")
+                                }
+
+                                aria-label="Effacer l'email"
+
+                            >
+
+                                ×
+
+                            </button>
+
+                        )}
+
+                    </div>
 
                 </div>
 
 
-
-
+                {/* =====================================
+                    NOTIFICATIONS
+                ===================================== */}
 
                 <div>
-
 
                     <label>
 
@@ -156,29 +235,24 @@ function Settings(){
 
                         />
 
-
                         Activer les notifications
 
-
                     </label>
-
 
                 </div>
 
 
-
-
+                {/* =====================================
+                    ENREGISTRER
+                ===================================== */}
 
                 <button type="submit">
-
 
                     <FaSave />
 
                     Enregistrer
 
-
                 </button>
-
 
 
             </form>
@@ -192,3 +266,4 @@ function Settings(){
 
 
 export default Settings;
+

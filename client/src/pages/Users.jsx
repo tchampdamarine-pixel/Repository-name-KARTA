@@ -147,6 +147,20 @@ function Users() {
 
 
     // =====================================
+    // Effacer un champ
+    // =====================================
+
+    const clearField = (fieldName) => {
+
+        setEditingUser({
+            ...editingUser,
+            [fieldName]: ""
+        });
+
+    };
+
+
+    // =====================================
     // Enregistrer modification
     // =====================================
 
@@ -258,6 +272,9 @@ function Users() {
                             Modifier l'utilisateur
                         </h2>
 
+                        {/* Cette croix ferme le formulaire.
+                            Elle reste comme avant. */}
+
                         <button
                             type="button"
                             onClick={handleCancelEdit}
@@ -271,22 +288,49 @@ function Users() {
                     <form onSubmit={handleUpdate}>
 
 
+                        {/* =====================================
+                            NOM
+                        ===================================== */}
+
                         <div className="form-group">
 
                             <label>
                                 Nom
                             </label>
 
-                            <input
-                                type="text"
-                                name="nom"
-                                value={editingUser.nom || ""}
-                                onChange={handleChange}
-                                required
-                            />
+                            <div className="users-input-wrapper">
+
+                                <input
+                                    type="text"
+                                    name="nom"
+                                    value={editingUser.nom || ""}
+                                    onChange={handleChange}
+                                    required
+                                />
+
+                                {editingUser.nom && (
+
+                                    <button
+                                        type="button"
+                                        className="users-clear-btn"
+                                        onClick={() =>
+                                            clearField("nom")
+                                        }
+                                        aria-label="Effacer le nom"
+                                    >
+                                        ×
+                                    </button>
+
+                                )}
+
+                            </div>
 
                         </div>
 
+
+                        {/* =====================================
+                            PRÉNOM
+                        ===================================== */}
 
                         <div className="form-group">
 
@@ -294,16 +338,39 @@ function Users() {
                                 Prénom
                             </label>
 
-                            <input
-                                type="text"
-                                name="prenom"
-                                value={editingUser.prenom || ""}
-                                onChange={handleChange}
-                                required
-                            />
+                            <div className="users-input-wrapper">
+
+                                <input
+                                    type="text"
+                                    name="prenom"
+                                    value={editingUser.prenom || ""}
+                                    onChange={handleChange}
+                                    required
+                                />
+
+                                {editingUser.prenom && (
+
+                                    <button
+                                        type="button"
+                                        className="users-clear-btn"
+                                        onClick={() =>
+                                            clearField("prenom")
+                                        }
+                                        aria-label="Effacer le prénom"
+                                    >
+                                        ×
+                                    </button>
+
+                                )}
+
+                            </div>
 
                         </div>
 
+
+                        {/* =====================================
+                            EMAIL
+                        ===================================== */}
 
                         <div className="form-group">
 
@@ -311,16 +378,39 @@ function Users() {
                                 Email
                             </label>
 
-                            <input
-                                type="email"
-                                name="email"
-                                value={editingUser.email || ""}
-                                onChange={handleChange}
-                                required
-                            />
+                            <div className="users-input-wrapper">
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    value={editingUser.email || ""}
+                                    onChange={handleChange}
+                                    required
+                                />
+
+                                {editingUser.email && (
+
+                                    <button
+                                        type="button"
+                                        className="users-clear-btn"
+                                        onClick={() =>
+                                            clearField("email")
+                                        }
+                                        aria-label="Effacer l'email"
+                                    >
+                                        ×
+                                    </button>
+
+                                )}
+
+                            </div>
 
                         </div>
 
+
+                        {/* =====================================
+                            TÉLÉPHONE
+                        ===================================== */}
 
                         <div className="form-group">
 
@@ -328,15 +418,38 @@ function Users() {
                                 Téléphone
                             </label>
 
-                            <input
-                                type="text"
-                                name="telephone"
-                                value={editingUser.telephone || ""}
-                                onChange={handleChange}
-                            />
+                            <div className="users-input-wrapper">
+
+                                <input
+                                    type="text"
+                                    name="telephone"
+                                    value={editingUser.telephone || ""}
+                                    onChange={handleChange}
+                                />
+
+                                {editingUser.telephone && (
+
+                                    <button
+                                        type="button"
+                                        className="users-clear-btn"
+                                        onClick={() =>
+                                            clearField("telephone")
+                                        }
+                                        aria-label="Effacer le téléphone"
+                                    >
+                                        ×
+                                    </button>
+
+                                )}
+
+                            </div>
 
                         </div>
 
+
+                        {/* =====================================
+                            RÔLE
+                        ===================================== */}
 
                         <div className="form-group">
 
@@ -363,6 +476,10 @@ function Users() {
 
                         </div>
 
+
+                        {/* =====================================
+                            ACTIONS
+                        ===================================== */}
 
                         <div className="edit-user-actions">
 
@@ -529,3 +646,4 @@ function Users() {
 
 
 export default Users;
+

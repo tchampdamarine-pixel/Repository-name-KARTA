@@ -12,6 +12,8 @@ import {
     Link
 } from "react-router-dom";
 
+import { useTranslation } from "react-i18next";
+
 import api from "../services/api";
 
 import "../styles/dashboard.css";
@@ -19,30 +21,32 @@ import "../styles/dashboard.css";
 
 function Dashboard() {
 
+    const { t } = useTranslation();
+
     const [user, setUser] = useState(null);
 
     const [stats, setStats] = useState([
         {
             icon: <FaFileAlt />,
-            title: "Documents perdus",
+            title: "dashboard.lostDocuments",
             value: 0,
             link: "/lost-document"
         },
         {
             icon: <FaBoxOpen />,
-            title: "Documents retrouvés",
+            title: "dashboard.foundDocuments",
             value: 0,
             link: "/found-document"
         },
         {
             icon: <FaSearch />,
-            title: "Correspondances",
+            title: "dashboard.matches",
             value: 0,
             link: "/matches"
         },
         {
-            icon: <FaBell />,
-            title: "Notifications",
+            icon: null,
+            title: "dashboard.notifications",
             value: 0,
             link: "/notifications"
         }
@@ -115,26 +119,23 @@ function Dashboard() {
 
             setStats([
                 {
-                    icon: <FaFileAlt />,
-                    title: "Documents perdus",
+                    title: "dashboard.lostDocuments",
                     value: Number(data.lostDocuments) || 0,
                     link: "/lost-document"
                 },
                 {
-                    icon: <FaBoxOpen />,
-                    title: "Documents retrouvés",
+                    title: "dashboard.foundDocuments",
                     value: Number(data.foundDocuments) || 0,
                     link: "/found-document"
                 },
                 {
-                    icon: <FaSearch />,
-                    title: "Correspondances",
+                    
+                    title: "dashboard.matches",
                     value: Number(data.matches) || 0,
                     link: "/matches"
                 },
                 {
-                    icon: <FaBell />,
-                    title: "Notifications",
+                    title: "dashboard.notifications",
                     value: Number(data.notifications) || 0,
                     link: "/notifications"
                 }
@@ -166,17 +167,16 @@ function Dashboard() {
 
                 <h1>
 
-                    Bienvenue{" "}
+                    {t("dashboard.welcome")}{" "}
 
-                    {user?.prenom || "Utilisateur"} 👋
+                    {user?.prenom || t("dashboard.defaultUser")}
 
                 </h1>
 
 
                 <p>
 
-                    Retrouvez facilement vos documents
-                    officiels grâce à KARTA.
+                    {t("dashboard.description")}
 
                 </p>
 
@@ -196,12 +196,11 @@ function Dashboard() {
 
                             <h3>
 
-                                {item.icon}
+                               {item.title !== "dashboard.notifications" && item.icon}
 
-                                {" "}
+                        {" "}
 
-                                {item.title}
-
+                          {t(item.title)}
                             </h3>
 
 
@@ -217,7 +216,7 @@ function Dashboard() {
 
                             <p>
 
-                                Consulter
+                                {t("dashboard.consult")}
 
                             </p>
 
@@ -233,7 +232,7 @@ function Dashboard() {
 
                 <h2>
 
-                    Actions rapides
+                    {t("dashboard.quickActions")}
 
                 </h2>
 
@@ -247,7 +246,7 @@ function Dashboard() {
 
                         <FaPlusCircle />
 
-                        Déclarer une perte
+                        {t("dashboard.declareLoss")}
 
                     </Link>
 
@@ -259,7 +258,7 @@ function Dashboard() {
 
                         <FaBoxOpen />
 
-                        Déclarer une trouvaille
+                        {t("dashboard.declareFound")}
 
                     </Link>
 
@@ -271,7 +270,7 @@ function Dashboard() {
 
                         <FaSearch />
 
-                        Rechercher
+                        {t("dashboard.search")}
 
                     </Link>
 
@@ -288,4 +287,3 @@ function Dashboard() {
 
 
 export default Dashboard;
-

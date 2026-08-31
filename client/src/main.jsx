@@ -6,6 +6,12 @@ import App from "./App.jsx";
 
 import "./styles/global.css";
 
+// 🌍 Configuration de la traduction
+import "./i18n/index.js";
+
+// 🌙 Gestion du Dark Mode
+import { ThemeProvider } from "./context/ThemeContext.jsx";
+
 
 ReactDOM.createRoot(
     document.getElementById("root")
@@ -15,10 +21,15 @@ ReactDOM.createRoot(
 
         <BrowserRouter>
 
-            <App />
+            <ThemeProvider>
+
+                <App />
+
+            </ThemeProvider>
 
         </BrowserRouter>
 
     </React.StrictMode>
 
 );
+

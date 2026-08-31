@@ -13,14 +13,16 @@ import {
 import API from "../services/api";
 
 import "../styles/document.css";
-import "../styles/document.css";
+import "../styles/recovery.css";
 
 
 function RecoveryRequest() {
 
     const { id } = useParams();
 
+
     const [points, setPoints] = useState([]);
+
 
     const [formData, setFormData] = useState({
 
@@ -34,10 +36,15 @@ function RecoveryRequest() {
 
     });
 
+
     const [message, setMessage] = useState("");
 
     const [code, setCode] = useState("");
 
+
+    // =====================================
+    // CHARGER LES POINTS DE REMISE
+    // =====================================
 
     useEffect(() => {
 
@@ -67,6 +74,10 @@ function RecoveryRequest() {
     };
 
 
+    // =====================================
+    // MODIFIER UN CHAMP
+    // =====================================
+
     const handleChange = (e) => {
 
         setFormData({
@@ -80,6 +91,27 @@ function RecoveryRequest() {
     };
 
 
+    // =====================================
+    // EFFACER UN CHAMP
+    // =====================================
+
+    const clearField = (fieldName) => {
+
+        setFormData({
+
+            ...formData,
+
+            [fieldName]: ""
+
+        });
+
+    };
+
+
+    // =====================================
+    // ENVOYER LA DEMANDE
+    // =====================================
+
     const handleSubmit = async (e) => {
 
         e.preventDefault();
@@ -92,15 +124,24 @@ function RecoveryRequest() {
                     formData
                 );
 
+
             setMessage(
                 response.data.message
             );
+
 
             setCode(
                 response.data.validation_code
             );
 
+
         } catch (error) {
+
+            console.log(
+                "Erreur création demande :",
+                error
+            );
+
 
             setMessage(
 
@@ -140,13 +181,16 @@ function RecoveryRequest() {
                     </h1>
 
                     <p>
+
                         Organisez la récupération de votre
                         document en toute sécurité.
+
                     </p>
 
                 </div>
 
             </div>
+
 
 
             {/* =====================================
@@ -164,6 +208,7 @@ function RecoveryRequest() {
 
                     </div>
 
+
                     <div>
 
                         <h3>
@@ -171,13 +216,16 @@ function RecoveryRequest() {
                         </h3>
 
                         <p>
+
                             Votre demande permet d'organiser
                             une remise vérifiée du document.
+
                         </p>
 
                     </div>
 
                 </div>
+
 
 
                 <div className="recovery-info-card">
@@ -188,6 +236,7 @@ function RecoveryRequest() {
 
                     </div>
 
+
                     <div>
 
                         <h3>
@@ -195,8 +244,10 @@ function RecoveryRequest() {
                         </h3>
 
                         <p>
+
                             Choisissez un lieu neutre pour
                             récupérer votre document.
+
                         </p>
 
                     </div>
@@ -205,6 +256,7 @@ function RecoveryRequest() {
 
 
             </div>
+
 
 
             {/* =====================================
@@ -222,6 +274,7 @@ function RecoveryRequest() {
                                 {message}
                             </strong>
 
+
                             {
                                 code && (
 
@@ -230,6 +283,7 @@ function RecoveryRequest() {
                                         <span>
                                             Code de validation
                                         </span>
+
 
                                         <strong>
                                             {code}
@@ -248,6 +302,7 @@ function RecoveryRequest() {
             }
 
 
+
             {/* =====================================
                 FORMULAIRE
             ===================================== */}
@@ -263,6 +318,7 @@ function RecoveryRequest() {
 
                     </div>
 
+
                     <div>
 
                         <h2>
@@ -270,13 +326,16 @@ function RecoveryRequest() {
                         </h2>
 
                         <p>
+
                             Indiquez la date, l'heure et le
                             point de remise souhaités.
+
                         </p>
 
                     </div>
 
                 </div>
+
 
 
                 <form
@@ -285,7 +344,9 @@ function RecoveryRequest() {
                 >
 
 
-                    {/* DATE */}
+                    {/* =====================================
+                        DATE
+                    ===================================== */}
 
                     <div className="recovery-field">
 
@@ -297,24 +358,59 @@ function RecoveryRequest() {
 
                         </label>
 
-                        <input
 
-                            type="date"
+                        <div className="input-clear-wrapper">
 
-                            name="recovery_date"
+                            <input
 
-                            value={formData.recovery_date}
+                                type="date"
 
-                            onChange={handleChange}
+                                name="recovery_date"
 
-                            required
+                                value={formData.recovery_date}
 
-                        />
+                                onChange={handleChange}
+
+                                required
+
+                            />
+
+
+                            {
+                                formData.recovery_date && (
+
+                                    <button
+
+                                        type="button"
+
+                                        className="clear-input-btn"
+
+                                        onClick={() =>
+                                            clearField(
+                                                "recovery_date"
+                                            )
+                                        }
+
+                                        aria-label="Effacer la date"
+
+                                    >
+
+                                        ×
+
+                                    </button>
+
+                                )
+                            }
+
+                        </div>
 
                     </div>
 
 
-                    {/* HEURE */}
+
+                    {/* =====================================
+                        HEURE
+                    ===================================== */}
 
                     <div className="recovery-field">
 
@@ -326,24 +422,59 @@ function RecoveryRequest() {
 
                         </label>
 
-                        <input
 
-                            type="time"
+                        <div className="input-clear-wrapper">
 
-                            name="recovery_time"
+                            <input
 
-                            value={formData.recovery_time}
+                                type="time"
 
-                            onChange={handleChange}
+                                name="recovery_time"
 
-                            required
+                                value={formData.recovery_time}
 
-                        />
+                                onChange={handleChange}
+
+                                required
+
+                            />
+
+
+                            {
+                                formData.recovery_time && (
+
+                                    <button
+
+                                        type="button"
+
+                                        className="clear-input-btn"
+
+                                        onClick={() =>
+                                            clearField(
+                                                "recovery_time"
+                                            )
+                                        }
+
+                                        aria-label="Effacer l'heure"
+
+                                    >
+
+                                        ×
+
+                                    </button>
+
+                                )
+                            }
+
+                        </div>
 
                     </div>
 
 
-                    {/* POINT DE REMISE */}
+
+                    {/* =====================================
+                        POINT DE REMISE
+                    ===================================== */}
 
                     <div className="recovery-field">
 
@@ -354,6 +485,7 @@ function RecoveryRequest() {
                             Point de remise
 
                         </label>
+
 
                         <select
 
@@ -385,7 +517,11 @@ function RecoveryRequest() {
 
                                     >
 
-                                        {point.name} - {point.address}
+                                        {point.name}
+
+                                        {" - "}
+
+                                        {point.address}
 
                                     </option>
 
@@ -397,11 +533,17 @@ function RecoveryRequest() {
                     </div>
 
 
-                    {/* BOUTON */}
+
+                    {/* =====================================
+                        BOUTON
+                    ===================================== */}
 
                     <button
+
                         className="recovery-submit"
+
                         type="submit"
+
                     >
 
                         <FaPaperPlane />
@@ -424,3 +566,4 @@ function RecoveryRequest() {
 
 
 export default RecoveryRequest;
+

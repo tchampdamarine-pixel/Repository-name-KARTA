@@ -1,0 +1,55 @@
+{
+  "navbar": {
+    "dashboard": "Tableau de bord",
+    "profile": "Profil",
+    "logout": "Déconnexion"
+  },
+  "sidebar": {
+    "dashboard": "Tableau de bord",
+    "lostDocuments": "Pièces perdues",
+    "foundDocuments": "Pièces retrouvées",
+    "search": "Recherche",
+    "matches": "Mes correspondances",
+    "recovery": "Récupération",
+    "validateRecovery": "Valider une remise",
+    "notifications": "Notifications",
+    "profile": "Profil",
+    "logout": "Déconnexion"
+  },
+  "dashboard": {
+    "welcome": "Bienvenue",
+    "defaultUser": "Utilisateur",
+    "description": "Retrouvez facilement vos documents officiels grâce à KARTA.",
+    "lostDocuments": "Documents perdus",
+    "foundDocuments": "Documents retrouvés",
+    "matches": "Correspondances",
+    "notifications": "Notifications",
+    "consult": "Consulter",
+    "quickActions": "Actions rapides",
+    "declareLoss": "Déclarer une perte",
+    "declareFound": "Déclarer une trouvaille",
+    "search": "Rechercher"
+  },
+  "lostDocument": {
+  "title": "Déclarer une pièce perdue",
+  "description": "Signalez votre document perdu afin de faciliter sa récupération.",
+  "documentType": "Type de document",
+  "chooseType": "Choisir un type",
+  "documentNumber": "Numéro du document",
+  "documentNumberPlaceholder": "Numéro de la pièce",
+  "lossPlace": "Lieu de perte",
+  "lossPlacePlaceholder": "Lieu où le document a été perdu",
+  "lossDate": "Date de perte",
+  "descriptionLabel": "Description",
+  "descriptionPlaceholder": "Informations complémentaires",
+  "submit": "Déclarer la perte",
+  "success": "Déclaration de perte enregistrée avec succès.",
+  "error": "Erreur lors de l'enregistrement."
+},
+  "common": {
+    "lightMode": "Mode clair",
+    "darkMode": "Mode sombre",
+    "french": "Français",
+    "english": "English"
+  }
+}

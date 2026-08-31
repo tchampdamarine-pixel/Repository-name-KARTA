@@ -9,48 +9,39 @@ import {
 import "../styles/profile.css";
 
 
-function Profile(){
+function Profile() {
 
 
-    const [profile,setProfile] = useState({
+    const [profile, setProfile] = useState({
 
-        nom:"",
-        prenom:"",
-        email:"",
-        telephone:""
+        nom: "",
+        prenom: "",
+        email: "",
+        telephone: ""
 
     });
 
 
-    const [loading,setLoading] = useState(true);
+    const [loading, setLoading] = useState(true);
 
 
+    // =====================================
+    // RÉCUPÉRER LE PROFIL
+    // =====================================
 
-
-
-    useEffect(()=>{
-
+    useEffect(() => {
 
         getProfile();
 
-
-    },[]);
-
+    }, []);
 
 
+    const getProfile = async () => {
 
-
-    // Récupérer le profil
-
-    const getProfile = async()=>{
-
-
-        try{
-
+        try {
 
             const token =
-            localStorage.getItem("token");
-
+                localStorage.getItem("token");
 
 
             const response = await axios.get(
@@ -59,10 +50,10 @@ function Profile(){
 
                 {
 
-                    headers:{
+                    headers: {
 
                         Authorization:
-                        `Bearer ${token}`
+                            `Bearer ${token}`
 
                     }
 
@@ -71,64 +62,69 @@ function Profile(){
             );
 
 
-
             setProfile(response.data);
 
 
-
-        }catch(error){
-
+        } catch (error) {
 
             console.log(error);
 
-
-        }
-        finally{
+        } finally {
 
             setLoading(false);
 
         }
 
-
     };
 
 
+    // =====================================
+    // MODIFIER UN CHAMP
+    // =====================================
 
-
-
-    const handleChange=(e)=>{
-
+    const handleChange = (e) => {
 
         setProfile({
 
             ...profile,
 
-            [e.target.name]:e.target.value
+            [e.target.name]: e.target.value
 
         });
-
 
     };
 
 
+    // =====================================
+    // EFFACER UN CHAMP
+    // =====================================
+
+    const clearField = (fieldName) => {
+
+        setProfile({
+
+            ...profile,
+
+            [fieldName]: ""
+
+        });
+
+    };
 
 
+    // =====================================
+    // MODIFIER LE PROFIL
+    // =====================================
 
-    // Modifier profil
-
-    const updateProfile = async(e)=>{
-
+    const updateProfile = async (e) => {
 
         e.preventDefault();
 
 
-
-        try{
-
+        try {
 
             const token =
-            localStorage.getItem("token");
-
+                localStorage.getItem("token");
 
 
             await axios.put(
@@ -137,20 +133,20 @@ function Profile(){
 
                 {
 
-                    nom:profile.nom,
+                    nom: profile.nom,
 
-                    prenom:profile.prenom,
+                    prenom: profile.prenom,
 
-                    telephone:profile.telephone
+                    telephone: profile.telephone
 
                 },
 
                 {
 
-                    headers:{
+                    headers: {
 
                         Authorization:
-                        `Bearer ${token}`
+                            `Bearer ${token}`
 
                     }
 
@@ -159,37 +155,34 @@ function Profile(){
             );
 
 
-
             alert(
                 "Profil mis à jour avec succès"
             );
 
 
-
-        }catch(error){
-
+        } catch (error) {
 
             console.log(error);
 
-
         }
-
 
     };
 
 
+    // =====================================
+    // CHARGEMENT
+    // =====================================
 
-
-
-    if(loading){
+    if (loading) {
 
         return <h2>Chargement...</h2>;
 
     }
 
 
-
-
+    // =====================================
+    // AFFICHAGE
+    // =====================================
 
     return (
 
@@ -205,52 +198,110 @@ function Profile(){
             </h1>
 
 
-
-
             <form onSubmit={updateProfile}>
 
+
+                {/* =====================================
+                    NOM
+                ===================================== */}
 
                 <label>
                     Nom
                 </label>
 
 
-                <input
+                <div className="profile-input-wrapper">
 
-                    type="text"
+                    <input
 
-                    name="nom"
+                        type="text"
 
-                    value={profile.nom || ""}
+                        name="nom"
 
-                    onChange={handleChange}
+                        value={profile.nom || ""}
 
-                />
+                        onChange={handleChange}
+
+                    />
 
 
+                    {profile.nom && (
+
+                        <button
+
+                            type="button"
+
+                            className="profile-clear-btn"
+
+                            onClick={() =>
+                                clearField("nom")
+                            }
+
+                            aria-label="Effacer le nom"
+
+                        >
+
+                            ×
+
+                        </button>
+
+                    )}
+
+                </div>
 
 
+                {/* =====================================
+                    PRÉNOM
+                ===================================== */}
 
                 <label>
                     Prénom
                 </label>
 
 
-                <input
+                <div className="profile-input-wrapper">
 
-                    type="text"
+                    <input
 
-                    name="prenom"
+                        type="text"
 
-                    value={profile.prenom || ""}
+                        name="prenom"
 
-                    onChange={handleChange}
+                        value={profile.prenom || ""}
 
-                />
+                        onChange={handleChange}
+
+                    />
 
 
+                    {profile.prenom && (
+
+                        <button
+
+                            type="button"
+
+                            className="profile-clear-btn"
+
+                            onClick={() =>
+                                clearField("prenom")
+                            }
+
+                            aria-label="Effacer le prénom"
+
+                        >
+
+                            ×
+
+                        </button>
+
+                    )}
+
+                </div>
 
 
+                {/* =====================================
+                    EMAIL
+                ===================================== */}
 
                 <label>
                     Email
@@ -268,40 +319,66 @@ function Profile(){
                 />
 
 
-
-
+                {/* =====================================
+                    TÉLÉPHONE
+                ===================================== */}
 
                 <label>
                     Téléphone
                 </label>
 
 
-                <input
+                <div className="profile-input-wrapper">
 
-                    type="text"
+                    <input
 
-                    name="telephone"
+                        type="text"
 
-                    value={profile.telephone || ""}
+                        name="telephone"
 
-                    onChange={handleChange}
+                        value={profile.telephone || ""}
 
-                />
+                        onChange={handleChange}
+
+                    />
 
 
+                    {profile.telephone && (
+
+                        <button
+
+                            type="button"
+
+                            className="profile-clear-btn"
+
+                            onClick={() =>
+                                clearField("telephone")
+                            }
+
+                            aria-label="Effacer le téléphone"
+
+                        >
+
+                            ×
+
+                        </button>
+
+                    )}
+
+                </div>
 
 
+                {/* =====================================
+                    ENREGISTRER
+                ===================================== */}
 
                 <button type="submit">
-
 
                     <FaSave />
 
                     Enregistrer
 
-
                 </button>
-
 
 
             </form>
@@ -315,3 +392,4 @@ function Profile(){
 
 
 export default Profile;
+

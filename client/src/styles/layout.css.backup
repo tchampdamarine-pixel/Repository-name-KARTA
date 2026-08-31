@@ -1,0 +1,120 @@
+.layout {
+
+    display:flex;
+
+    min-height:100vh;
+
+}
+
+
+
+.main-content {
+
+
+    flex:1;
+
+
+    margin-left:260px;
+
+
+    transition:.3s;
+
+
+}
+
+
+
+
+
+.page-content {
+
+
+    padding:25px;
+
+
+    margin-top:75px;
+
+
+    background:#f8fafc;
+
+
+    min-height:100vh;
+
+
+}
+
+
+
+/* Quand sidebar fermée */
+
+.sidebar.closed ~ .main-content {
+
+
+    margin-left:0;
+
+
+}
+
+
+
+
+
+@media(max-width:700px){
+
+
+.main-content {
+
+
+    margin-left:0;
+
+
+}
+
+
+
+.page-content {
+
+
+    padding:15px;
+
+
+}
+
+
+
+}
+/* =========================================
+   KARTA - RECOVERY REQUEST
+========================================= */
+
+.document-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.document-container .document-form {
+    width: 100%;
+}
+
+.document-container .document-header {
+    width: 100%;
+    box-sizing: border-box;
+}
+@media (max-width: 700px) {
+
+    .document-container {
+        width: 100%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    .document-container .document-header,
+    .document-container .document-form,
+    .document-container .message {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+}
