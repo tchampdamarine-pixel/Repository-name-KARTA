@@ -12,144 +12,162 @@ import {
 
 import "../styles/admin.css";
 
-
-function Matches(){
-
-
-    const [matches,setMatches] = useState([]);
-
-    const [loading,setLoading] = useState(true);
+import { useTranslation } from "react-i18next";
 
 
+function Matches() {
 
-    useEffect(()=>{
+
+    const { t } = useTranslation();
+
+
+    const [matches, setMatches] = useState([]);
+
+    const [loading, setLoading] = useState(true);
+
+
+    // =====================================
+    // CHARGER LES CORRESPONDANCES
+    // =====================================
+
+    useEffect(() => {
 
         loadMatches();
 
-    },[]);
+    }, []);
 
 
+    const loadMatches = async () => {
+
+        try {
+
+            const response =
+                await getAllMatches();
 
 
-
-    const loadMatches = async()=>{
-
-
-        try{
-
-
-            const response = await getAllMatches();
-
-
-            setMatches(response.data);
-
-
-
-        }catch(error){
-
-
-            console.log(
-
-                "Erreur chargement correspondances",
-
-                error
-
+            setMatches(
+                Array.isArray(response.data)
+                    ? response.data
+                    : []
             );
 
 
-        }finally{
+        } catch (error) {
 
+            console.log(
+                "Erreur chargement correspondances",
+                error
+            );
+
+        } finally {
 
             setLoading(false);
 
-
         }
-
 
     };
 
 
+    // =====================================
+    // CHARGEMENT
+    // =====================================
 
-
-
-    if(loading){
+    if (loading) {
 
         return (
 
-            <h2>
-                Chargement des correspondances...
-            </h2>
+            <div className="admin-dashboard">
+
+                <div className="admin-card">
+
+                    <FaCheckCircle />
+
+                    <h2>
+
+                        {t(
+                            "matches.loading"
+                        )}
+
+                    </h2>
+
+                </div>
+
+            </div>
 
         );
 
     }
 
 
-
-
+    // =====================================
+    // AFFICHAGE
+    // =====================================
 
     return (
 
         <div className="admin-dashboard">
 
 
-            <div className="admin-header">
+            {/* =====================================
+                EN-TÊTE
+            ===================================== */}
 
+            <div className="admin-header">
 
                 <h1>
 
                     <FaCheckCircle />
 
-                    Correspondances
+                    {t("matches.title")}
 
                 </h1>
 
 
                 <p>
 
-                    Gestion des documents perdus et retrouvés.
+                    {t("matches.description")}
 
                 </p>
-
 
             </div>
 
 
-
-
+            {/* =====================================
+                LISTE
+            ===================================== */}
 
             <div className="matches-list">
 
 
-            {
-
-                matches.length === 0 ?
-
-                (
+                {matches.length === 0 ? (
 
                     <div className="admin-card">
 
-                        Aucune correspondance trouvée.
+                        <FaCheckCircle />
+
+                        <p>
+
+                            {t(
+                                "matches.empty"
+                            )}
+
+                        </p>
 
                     </div>
 
-                )
+                ) : (
 
-                :
-
-                (
-
-                    matches.map((match)=>(
-
+                    matches.map((match) => (
 
                         <div
-
-                        className="admin-card"
-
-                        key={match.id}
-
+                            className="admin-card"
+                            key={match.id}
                         >
 
+
+                            {/* =====================================
+                                TYPE DE DOCUMENT
+                            ===================================== */}
 
                             <h2>
 
@@ -160,39 +178,65 @@ function Matches(){
                             </h2>
 
 
+                            {/* =====================================
+                                DOCUMENT PERDU
+                            ===================================== */}
 
                             <p>
 
                                 <strong>
-                                    Document perdu :
+
+                                    {t(
+                                        "matches.lostDocument"
+                                    )} :
+
                                 </strong>
+
+                                {" "}
 
                                 {match.lost_number}
 
                             </p>
 
 
-
+                            {/* =====================================
+                                DOCUMENT RETROUVE
+                            ===================================== */}
 
                             <p>
 
                                 <strong>
-                                    Document retrouvé :
+
+                                    {t(
+                                        "matches.foundDocument"
+                                    )} :
+
                                 </strong>
+
+                                {" "}
 
                                 {match.found_number}
 
                             </p>
 
 
-
-
+                            {/* =====================================
+                                PROPRIETAIRE
+                            ===================================== */}
 
                             <p>
 
                                 <FaUserCheck />
 
-                                Propriétaire :
+                                {" "}
+
+                                <strong>
+
+                                    {t(
+                                        "matches.owner"
+                                    )} :
+
+                                </strong>
 
                                 {" "}
 
@@ -205,30 +249,37 @@ function Matches(){
                             </p>
 
 
+                            {/* =====================================
+                                EMAIL
+                            ===================================== */}
 
-                            <p>
+                            {match.email && (
 
-                                {match.email}
+                                <p>
 
-                            </p>
+                                    <strong>
 
+                                        {t(
+                                            "matches.email"
+                                        )} :
 
+                                    </strong>
 
+                                    {" "}
+
+                                    {match.email}
+
+                                </p>
+
+                            )}
 
                         </div>
 
-
                     ))
 
-                )
-
-
-            }
-
+                )}
 
             </div>
-
-
 
         </div>
 
@@ -237,5 +288,5 @@ function Matches(){
 }
 
 
-
 export default Matches;
+

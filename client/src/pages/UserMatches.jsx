@@ -19,8 +19,13 @@ import {
 
 import "../styles/dashboard.css";
 
+import { useTranslation } from "react-i18next";
+
 
 function UserMatches() {
+
+    const { t } = useTranslation();
+
 
     const [matches, setMatches] = useState([]);
 
@@ -73,7 +78,7 @@ function UserMatches() {
 
                 error.response?.data?.message ||
 
-                "Impossible de charger vos correspondances."
+                t("myMatches.loadError")
 
             );
 
@@ -104,9 +109,11 @@ function UserMatches() {
         }
 
 
-        if (currentStatus === "REFUSE" ||
+        if (
+            currentStatus === "REFUSE" ||
             currentStatus === "REFUSÉ" ||
-            currentStatus === "REFUSÉE") {
+            currentStatus === "REFUSÉE"
+        ) {
 
             return <FaTimesCircle />;
 
@@ -126,21 +133,23 @@ function UserMatches() {
 
         if (currentStatus === "TERMINE") {
 
-            return "Récupération terminée";
+            return t("myMatches.statusFinished");
 
         }
 
 
-        if (currentStatus === "REFUSE" ||
+        if (
+            currentStatus === "REFUSE" ||
             currentStatus === "REFUSÉ" ||
-            currentStatus === "REFUSÉE") {
+            currentStatus === "REFUSÉE"
+        ) {
 
-            return "Correspondance refusée";
+            return t("myMatches.statusRefused");
 
         }
 
 
-        return "Correspondance disponible";
+        return t("myMatches.statusAvailable");
 
     };
 
@@ -157,7 +166,7 @@ function UserMatches() {
 
                 <div className="card">
 
-                    Chargement des correspondances...
+                    {t("myMatches.loading")}
 
                 </div>
 
@@ -181,7 +190,7 @@ function UserMatches() {
                 <div className="card">
 
                     <h3>
-                        Erreur
+                        {t("myMatches.error")}
                     </h3>
 
                     <p>
@@ -212,15 +221,14 @@ function UserMatches() {
 
                     <FaCheckCircle />
 
-                    Mes correspondances
+                    {t("myMatches.title")}
 
                 </h1>
 
 
                 <p>
 
-                    Retrouvez les documents retrouvés
-                    correspondant à vos déclarations.
+                    {t("myMatches.description")}
 
                 </p>
 
@@ -240,16 +248,14 @@ function UserMatches() {
 
                         <h3>
 
-                            Aucune correspondance
+                            {t("myMatches.emptyTitle")}
 
                         </h3>
 
 
                         <p>
 
-                            Aucun document retrouvé
-                            ne correspond actuellement
-                            à vos documents perdus.
+                            {t("myMatches.emptyMessage")}
 
                         </p>
 
@@ -304,7 +310,7 @@ function UserMatches() {
 
                                     {" "}
 
-                                    Correspondance trouvée
+                                    {t("myMatches.matchFound")}
 
                                 </h3>
 
@@ -317,7 +323,7 @@ function UserMatches() {
 
                                     <strong>
 
-                                        Statut :
+                                        {t("myMatches.status")} :
 
                                     </strong>
 
@@ -340,14 +346,14 @@ function UserMatches() {
 
                                     <strong>
 
-                                        Document perdu :
+                                        {t("myMatches.lostDocument")} :
 
                                     </strong>
 
                                     {" "}
 
                                     {match.lost_type ||
-                                        "Non renseigné"}
+                                        t("myMatches.notProvided")}
 
                                 </p>
 
@@ -356,7 +362,7 @@ function UserMatches() {
 
                                     <strong>
 
-                                        Numéro perdu :
+                                        {t("myMatches.lostNumber")} :
 
                                     </strong>
 
@@ -379,14 +385,14 @@ function UserMatches() {
 
                                     <strong>
 
-                                        Document retrouvé :
+                                        {t("myMatches.foundDocument")} :
 
                                     </strong>
 
                                     {" "}
 
                                     {match.found_type ||
-                                        "Non renseigné"}
+                                        t("myMatches.notProvided")}
 
                                 </p>
 
@@ -395,7 +401,7 @@ function UserMatches() {
 
                                     <strong>
 
-                                        Numéro retrouvé :
+                                        {t("myMatches.foundNumber")} :
 
                                     </strong>
 
@@ -418,7 +424,7 @@ function UserMatches() {
 
                                     <strong>
 
-                                        Créée le :
+                                        {t("myMatches.createdAt")} :
 
                                     </strong>
 
@@ -432,7 +438,9 @@ function UserMatches() {
                                             "fr-FR"
                                         )
 
-                                        : "Non renseignée"
+                                        : t(
+                                            "myMatches.notProvided"
+                                        )
 
                                     }
 
@@ -458,7 +466,9 @@ function UserMatches() {
 
                                         {" "}
 
-                                        Organiser la récupération
+                                        {t(
+                                            "myMatches.organizeRecovery"
+                                        )}
 
                                     </Link>
 
@@ -477,8 +487,9 @@ function UserMatches() {
 
                                         {" "}
 
-                                        Ce document a déjà été
-                                        récupéré avec succès.
+                                        {t(
+                                            "myMatches.alreadyRecovered"
+                                        )}
 
                                     </div>
 
@@ -497,8 +508,9 @@ function UserMatches() {
 
                                         {" "}
 
-                                        Cette correspondance
-                                        n'est plus disponible.
+                                        {t(
+                                            "myMatches.noLongerAvailable"
+                                        )}
 
                                     </div>
 

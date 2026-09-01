@@ -1,287 +1,732 @@
 /* =====================================
-   PAGE AUTHENTIFICATION KARTA
+PAGE AUTHENTIFICATION KARTA
 ===================================== */
 
 html,
 body,
 #root {
-    margin: 0;
-    padding: 0;
-    width: 100%;
+margin: 0;
+padding: 0;
+width: 100%;
+min-height: 100%;
 }
+
+* {
+  box-sizing: border-box;
+  }
 
 body {
-    min-height: 100vh;
+min-height: 100vh;
+font-family: Arial, Helvetica, sans-serif;
 }
 
-
 /* =====================================
-   CONTENEUR PRINCIPAL
+CONTENEUR PRINCIPAL
 ===================================== */
 
-.auth-container {
+.auth-container,
+.login-page {
 
-    width: 100%;
 
-    height: 100vh;
+width: 100%;
+min-height: 100vh;
 
-    display: flex;
+display: flex;
+flex-direction: row;
 
-    flex-direction: row;
+overflow: hidden;
 
-    overflow: hidden;
+background: #f8fafc;
 
-    box-sizing: border-box;
 
 }
 
-
 /* =====================================
-   PARTIE GAUCHE
+PARTIE GAUCHE
 ===================================== */
 
 .login-left {
 
-    width: 50%;
 
-    height: 100vh;
+position: relative;
 
-    padding: 60px;
+width: 50%;
+min-height: 100vh;
 
-    box-sizing: border-box;
+padding: 70px;
 
-    background:
-        linear-gradient(
-            135deg,
-            #020617,
-            #1e3a8a,
-            #7c3aed
-        );
+display: flex;
+flex-direction: column;
+justify-content: center;
 
-    color: white;
+color: white;
 
-    display: flex;
+overflow: hidden;
+
+background:
+    linear-gradient(
+        135deg,
+        #020617 0%,
+        #172554 45%,
+        #1d4ed8 75%,
+        #7c3aed 100%
+    );
+
+
+}
+
+/* Décoration */
+
+.login-left::before {
+
+
+content: "";
+
+position: absolute;
+
+width: 350px;
+height: 350px;
+
+border-radius: 50%;
+
+background: rgba(255, 255, 255, 0.08);
+
+top: -120px;
+right: -100px;
+
+
+}
+
+.login-left::after {
+
+
+content: "";
+
+position: absolute;
+
+width: 250px;
+height: 250px;
+
+border-radius: 50%;
+
+background: rgba(255, 255, 255, 0.06);
+
+bottom: -100px;
+left: -80px;
+
+
+}
+
+/* Contenu */
+
+.login-left h1,
+.login-left h2,
+.login-left p {
+
+
+position: relative;
+
+z-index: 2;
+
+
+}
+
+.login-left h1 {
+
+
+margin: 0 0 25px;
+
+font-size: 58px;
+
+font-weight: 800;
+
+letter-spacing: 3px;
+
+
+}
+
+.login-left h2 {
+
+
+margin: 0 0 20px;
+
+max-width: 520px;
+
+font-size: 32px;
+
+line-height: 1.25;
+
+font-weight: 700;
+
+
+}
+
+.login-left p {
+
+
+margin: 0;
+
+max-width: 500px;
+
+font-size: 18px;
+
+line-height: 1.7;
+
+color: rgba(255, 255, 255, 0.88);
+
+}
+
+/* =====================================
+CARTE D'INSCRIPTION / CONNEXION
+===================================== */
+
+.login-card {
+
+
+width: 50%;
+min-height: 100vh;
+
+padding: 50px 70px;
+
+display: flex;
+flex-direction: column;
+justify-content: center;
+
+background: #f8fafc;
+
+
+}
+
+/* Titre */
+
+.login-card > h1 {
+
+
+margin: 0 0 25px;
+
+color: #172554;
+
+font-size: 32px;
+
+font-weight: 800;
+
+
+}
+
+/* =====================================
+FORMULAIRE
+===================================== */
+
+.login-card form {
+
+
+width: 100%;
+max-width: 520px;
+
+padding: 35px;
+
+background: #ffffff;
+
+border: 1px solid #e5e7eb;
+
+border-radius: 22px;
+
+box-shadow:
+    0 20px 50px rgba(15, 23, 42, 0.10);
+
+
+}
+
+/* =====================================
+CHAMPS
+===================================== */
+
+.login-card form input {
+
+
+width: 100%;
+
+display: block;
+
+margin-bottom: 17px;
+
+padding: 15px 16px;
+
+border: 1px solid #dbe1ea;
+
+border-radius: 12px;
+
+outline: none;
+
+background: #f8fafc;
+
+color: #111827;
+
+font-size: 15px;
+
+transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+
+
+}
+
+.login-card form input::placeholder {
+
+
+color: #94a3b8;
+
+
+}
+
+.login-card form input:hover {
+
+
+border-color: #94a3b8;
+
+
+}
+
+.login-card form input:focus {
+
+
+border-color: #2563eb;
+
+background: #ffffff;
+
+box-shadow:
+    0 0 0 4px rgba(37, 99, 235, 0.10);
+
+
+}
+
+/* =====================================
+BOUTON
+===================================== */
+
+.login-card form button {
+
+
+width: 100%;
+
+margin-top: 5px;
+
+padding: 15px 20px;
+
+border: none;
+
+border-radius: 12px;
+
+background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+color: white;
+
+font-size: 16px;
+
+font-weight: 700;
+
+cursor: pointer;
+
+box-shadow:
+    0 8px 20px rgba(37, 99, 235, 0.25);
+
+transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+
+}
+
+.login-card form button:hover {
+
+
+transform: translateY(-2px);
+
+box-shadow:
+    0 12px 25px rgba(37, 99, 235, 0.30);
+
+
+}
+
+.login-card form button:active {
+
+
+transform: translateY(0);
+
+
+}
+
+/* =====================================
+MESSAGE
+===================================== */
+
+.error-message {
+
+
+width: 100%;
+max-width: 520px;
+
+margin: 0 0 18px;
+
+padding: 13px 16px;
+
+border-radius: 10px;
+
+background: #eff6ff;
+
+border: 1px solid #bfdbfe;
+
+color: #1d4ed8;
+
+font-size: 14px;
+
+line-height: 1.5;
+
+
+}
+
+/* =====================================
+LIEN CONNEXION
+===================================== */
+
+.register-link {
+
+
+width: 100%;
+max-width: 520px;
+
+margin: 22px 0 0;
+
+text-align: center;
+
+color: #64748b;
+
+font-size: 14px;
+
+line-height: 1.6;
+
+
+}
+
+.register-link a {
+
+
+margin-left: 5px;
+
+color: #2563eb;
+
+font-weight: 700;
+
+text-decoration: none;
+
+transition: color 0.2s ease;
+
+
+}
+
+.register-link a:hover {
+
+
+color: #7c3aed;
+
+text-decoration: underline;
+
+
+}
+
+/* =====================================
+RESPONSIVE TABLETTE
+===================================== */
+
+@media (max-width: 1000px) {
+
+
+.login-left {
+
+    padding: 45px;
+}
+
+.login-card {
+
+    padding: 40px;
+}
+
+.login-left h1 {
+
+    font-size: 48px;
+}
+
+.login-left h2 {
+
+    font-size: 27px;
+}
+
+
+}
+
+/* =====================================
+MOBILE
+===================================== */
+
+@media (max-width: 800px) {
+
+.auth-container,
+.login-page {
+
+    min-height: 100vh;
 
     flex-direction: column;
 
-    justify-content: center;
+    overflow: visible;
+}
 
+
+.login-left {
+
+    width: 100%;
+
+    min-height: auto;
+
+    padding: 45px 28px 40px;
+
+    text-align: center;
+
+    align-items: center;
 }
 
 
 .login-left h1 {
 
-    font-size: 55px;
+    font-size: 42px;
 
-    margin-bottom: 20px;
-
+    margin-bottom: 15px;
 }
 
 
 .login-left h2 {
 
-    font-size: 30px;
+    max-width: 600px;
 
-    margin-bottom: 20px;
+    font-size: 25px;
 
+    margin-bottom: 15px;
 }
 
 
 .login-left p {
 
-    font-size: 18px;
+    max-width: 600px;
+
+    font-size: 15px;
 
     line-height: 1.6;
-
 }
 
-
-/* =====================================
-   CARTE DE CONNEXION
-===================================== */
 
 .login-card {
 
-    width: 50%;
+    width: 100%;
 
-    height: 100vh;
+    min-height: auto;
 
-    padding: 60px;
+    padding: 35px 22px 45px;
 
-    box-sizing: border-box;
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-    background: #f8fafc;
-
+    align-items: center;
 }
 
 
-.login-card h1 {
+.login-card > h1 {
 
-    color: #1e3a8a;
+    width: 100%;
 
-    margin-bottom: 30px;
+    max-width: 520px;
 
+    text-align: center;
+
+    font-size: 27px;
+
+    margin-bottom: 22px;
 }
 
 
 .login-card form {
 
-    background: white;
+    max-width: 520px;
 
-    padding: 35px;
+    padding: 25px 20px;
 
-    border-radius: 20px;
-
-    box-shadow:
-        0 15px 40px rgba(0,0,0,.1);
-
+    border-radius: 18px;
 }
 
 
-/* =====================================
-   CHAMPS
-===================================== */
-
-.input-group {
-
-    display: flex;
-
-    flex-direction: column;
-
-    margin-bottom: 20px;
-
-}
-
-
-.input-group label {
-
-    margin-bottom: 8px;
-
-    font-weight: bold;
-
-}
-
-
-.input-group input {
+.login-card form input {
 
     padding: 14px;
 
-    border-radius: 10px;
-
-    border: 1px solid #ddd;
-
-    box-sizing: border-box;
-
+    font-size: 15px;
 }
 
-
-/* =====================================
-   BOUTON
-===================================== */
-
-.login-card button {
-
-    width: 100%;
-
-    padding: 15px;
-
-    border: none;
-
-    border-radius: 10px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #2563eb,
-            #7c3aed
-        );
-
-    color: white;
-
-    font-weight: bold;
-
-    cursor: pointer;
-
-}
-
-
-/* =====================================
-   INSCRIPTION
-===================================== */
 
 .register-link {
 
-    margin-top: 20px;
+    max-width: 520px;
 
+    padding: 0 10px;
 }
 
 
-.register-link a {
-
-    color: #2563eb;
-
-    margin-left: 5px;
-
 }
-
 
 /* =====================================
-   MOBILE
+PETITS ÉCRANS
 ===================================== */
 
-@media (max-width: 800px) {
-
-    .auth-container {
-
-        height: auto;
-
-        min-height: 100vh;
-
-        overflow: visible;
-
-        flex-direction: column;
-
-    }
+@media (max-width: 420px) {
 
 
-    .login-left,
-    .login-card {
+.login-left {
 
-        width: 100%;
-
-        height: auto;
-
-    }
+    padding: 35px 20px;
+}
 
 
-    .login-left {
+.login-left h1 {
 
-        min-height: 40vh;
-
-        padding: 30px;
-
-    }
+    font-size: 36px;
+}
 
 
-    .login-left h1 {
+.login-left h2 {
 
-        font-size: 40px;
+    font-size: 22px;
+}
 
-    }
+
+.login-left p {
+
+    font-size: 14px;
+}
 
 
-    .login-card {
+.login-card {
 
-        min-height: 60vh;
+    padding: 28px 15px 35px;
+}
 
-        padding: 30px;
 
-    }
+.login-card form {
+
+    padding: 22px 16px;
+
+    border-radius: 16px;
+}
+
+
+.login-card > h1 {
+
+    font-size: 24px;
+}
+
+
+}
+
+/* =====================================
+DARK MODE
+Compatible avec body.dark-mode
+===================================== */
+
+body.dark-mode .login-card {
+
+
+background: #0f172a;
+
+
+}
+
+body.dark-mode .login-card > h1 {
+
+
+color: #f8fafc;
+
+
+}
+
+body.dark-mode .login-card form {
+
+
+background: #111827;
+
+border-color: #263244;
+
+box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.35);
+
+
+}
+
+body.dark-mode .login-card form input {
+
+
+background: #1e293b;
+
+border-color: #334155;
+
+color: #f8fafc;
+
+
+}
+
+body.dark-mode .login-card form input::placeholder {
+
+
+color: #94a3b8;
+
+
+}
+
+body.dark-mode .login-card form input:focus {
+
+
+background: #172033;
+
+border-color: #60a5fa;
+
+box-shadow:
+    0 0 0 4px rgba(96, 165, 250, 0.12);
+
+
+}
+
+body.dark-mode .register-link {
+
+
+color: #94a3b8;
+
+
+}
+
+body.dark-mode .register-link a {
+
+
+color: #60a5fa;
+
+
+}
+
+body.dark-mode .error-message {
+
+
+background: #172554;
+
+border-color: #1d4ed8;
+
+color: #bfdbfe;
+
 
 }

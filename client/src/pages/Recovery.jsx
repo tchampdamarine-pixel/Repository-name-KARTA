@@ -15,8 +15,14 @@ import "../styles/recovery.css";
 
 import API from "../services/api";
 
+import { useTranslation } from "react-i18next";
+
 
 function Recovery() {
+
+
+    const { t, i18n } = useTranslation();
+
 
     const [requests, setRequests] = useState([]);
 
@@ -26,7 +32,17 @@ function Recovery() {
 
 
     // ======================================
-    // Charger les demandes de récupération
+    // LANGUE ACTUELLE
+    // ======================================
+
+    const currentLanguage =
+        i18n.language?.startsWith("en")
+            ? "en-US"
+            : "fr-FR";
+
+
+    // ======================================
+    // CHARGER LES DEMANDES
     // ======================================
 
     const loadRequests = async () => {
@@ -37,15 +53,18 @@ function Recovery() {
 
             setMessage("");
 
+
             const response = await API.get(
                 "/recovery"
             );
+
 
             setRequests(
                 Array.isArray(response.data)
                     ? response.data
                     : []
             );
+
 
         } catch (error) {
 
@@ -54,10 +73,12 @@ function Recovery() {
                 error
             );
 
+
             setMessage(
                 error.response?.data?.message ||
-                "Impossible de charger vos demandes de récupération."
+                t("recovery.loadError")
             );
+
 
         } finally {
 
@@ -69,7 +90,7 @@ function Recovery() {
 
 
     // ======================================
-    // Chargement initial
+    // CHARGEMENT INITIAL
     // ======================================
 
     useEffect(() => {
@@ -80,7 +101,7 @@ function Recovery() {
 
 
     // ======================================
-    // Statut
+    // STATUT
     // ======================================
 
     const getStatusIcon = (status) => {
@@ -91,16 +112,22 @@ function Recovery() {
 
         }
 
+
         if (status === "Refusée") {
 
             return <FaTimesCircle />;
 
         }
 
+
         return <FaHourglassHalf />;
 
     };
 
+
+    // ======================================
+    // CLASSE DU STATUT
+    // ======================================
 
     const getStatusClass = (status) => {
 
@@ -110,16 +137,54 @@ function Recovery() {
 
         }
 
+
         if (status === "Refusée") {
 
             return "status-refused";
 
         }
 
+
         return "status-pending";
 
     };
 
+
+    // ======================================
+    // TRADUCTION DU STATUT
+    // ======================================
+
+    const getStatusText = (status) => {
+
+        if (status === "Acceptée") {
+
+            return t("recovery.status.accepted");
+
+        }
+
+
+        if (status === "Refusée") {
+
+            return t("recovery.status.refused");
+
+        }
+
+
+        if (status === "En attente") {
+
+            return t("recovery.status.pending");
+
+        }
+
+
+        return status;
+
+    };
+
+
+    // ======================================
+    // AFFICHAGE
+    // ======================================
 
     return (
 
@@ -137,15 +202,14 @@ function Recovery() {
 
                     <FaHandshake />
 
-                    Mes demandes de récupération
+                    {t("recovery.title")}
 
                 </h1>
 
 
                 <p className="recovery-description">
 
-                    Consultez ici vos demandes de récupération
-                    et leur état d'avancement.
+                    {t("recovery.description")}
 
                 </p>
 
@@ -158,7 +222,7 @@ function Recovery() {
 
                     <div className="recovery-message">
 
-                        Chargement de vos demandes...
+                        {t("recovery.loading")}
 
                     </div>
 
@@ -191,13 +255,16 @@ function Recovery() {
                     <div className="recovery-message">
 
                         <p>
-                            Vous n'avez encore aucune demande
-                            de récupération.
+
+                            {t("recovery.empty.title")}
+
                         </p>
 
+
                         <p>
-                            Effectuez une recherche de document
-                            pour commencer une récupération.
+
+                            {t("recovery.empty.description")}
+
                         </p>
 
                     </div>
@@ -206,7 +273,7 @@ function Recovery() {
 
 
                 {/* ======================================
-                    LISTE DES DEMANDES
+                    LISTE
                 ====================================== */}
 
                 {!loading &&
@@ -233,7 +300,13 @@ function Recovery() {
 
                                         <FaHandshake />
 
-                                        Demande #{request.id}
+                                        {t(
+                                            "recovery.request"
+                                        )}
+
+                                        {" #"}
+
+                                        {request.id}
 
                                     </h2>
 
@@ -248,7 +321,9 @@ function Recovery() {
                                             request.status
                                         )}
 
-                                        {request.status}
+                                        {getStatusText(
+                                            request.status
+                                        )}
 
                                     </span>
 
@@ -265,10 +340,16 @@ function Recovery() {
                                     <p>
 
                                         <strong>
-                                            Correspondance :
-                                        </strong>{" "}
 
-                                        #{request.match_id}
+                                            {t(
+                                                "recovery.match"
+                                            )} :
+
+                                        </strong>
+
+                                        {" #"}
+
+                                        {request.match_id}
 
                                     </p>
 
@@ -278,16 +359,26 @@ function Recovery() {
                                         <FaCalendarAlt />
 
                                         <strong>
-                                            Date :
-                                        </strong>{" "}
+
+                                            {t(
+                                                "recovery.date"
+                                            )} :
+
+                                        </strong>
+
+                                        {" "}
 
                                         {request.recovery_date
+
                                             ? new Date(
                                                 request.recovery_date
                                             ).toLocaleDateString(
-                                                "fr-FR"
+                                                currentLanguage
                                             )
-                                            : "Non définie"}
+
+                                            : t(
+                                                "recovery.notDefined"
+                                            )}
 
                                     </p>
 
@@ -297,11 +388,20 @@ function Recovery() {
                                         <FaClock />
 
                                         <strong>
-                                            Heure :
-                                        </strong>{" "}
+
+                                            {t(
+                                                "recovery.time"
+                                            )} :
+
+                                        </strong>
+
+                                        {" "}
 
                                         {request.recovery_time ||
-                                         "Non définie"}
+
+                                         t(
+                                            "recovery.notDefined"
+                                         )}
 
                                     </p>
 
@@ -315,17 +415,26 @@ function Recovery() {
                                         <FaMapMarkerAlt />
 
                                         <strong>
-                                            Point de remise :
-                                        </strong>{" "}
 
-                                        {request.handover_point_name
-                                            || "Non défini"}
+                                            {t(
+                                                "recovery.handoverPoint"
+                                            )} :
+
+                                        </strong>
+
+                                        {" "}
+
+                                        {request.handover_point_name ||
+
+                                         t(
+                                            "recovery.notDefined"
+                                         )}
 
                                     </p>
 
 
                                     {/* ==================================
-                                        ADRESSE DU POINT DE REMISE
+                                        ADRESSE
                                     ================================== */}
 
                                     {request.handover_point_address && (
@@ -335,15 +444,22 @@ function Recovery() {
                                             <FaMapMarkerAlt />
 
                                             <strong>
-                                                Adresse :
-                                            </strong>{" "}
 
-                                            {request.handover_point_address}
+                                                {t(
+                                                    "recovery.address"
+                                                )} :
+
+                                            </strong>
+
+                                            {" "}
+
+                                            {
+                                                request.handover_point_address
+                                            }
 
                                         </p>
 
                                     )}
-
 
                                 </div>
 
@@ -359,11 +475,20 @@ function Recovery() {
                                         <FaKey />
 
                                         <span>
-                                            Code de validation
+
+                                            {t(
+                                                "recovery.validationCode"
+                                            )}
+
                                         </span>
 
+
                                         <strong>
-                                            {request.validation_code}
+
+                                            {
+                                                request.validation_code
+                                            }
+
                                         </strong>
 
                                     </div>
@@ -372,7 +497,7 @@ function Recovery() {
 
 
                                 {/* ==================================
-                                    MESSAGE SELON LE STATUT
+                                    MESSAGE EN ATTENTE
                                 ================================== */}
 
                                 {request.status === "En attente" && (
@@ -383,8 +508,9 @@ function Recovery() {
 
                                         <span>
 
-                                            Votre demande est en attente
-                                            de validation.
+                                            {t(
+                                                "recovery.messages.pending"
+                                            )}
 
                                         </span>
 
@@ -392,6 +518,10 @@ function Recovery() {
 
                                 )}
 
+
+                                {/* ==================================
+                                    MESSAGE ACCEPTÉ
+                                ================================== */}
 
                                 {request.status === "Acceptée" && (
 
@@ -401,8 +531,9 @@ function Recovery() {
 
                                         <span>
 
-                                            La remise de votre document
-                                            a été confirmée avec succès.
+                                            {t(
+                                                "recovery.messages.accepted"
+                                            )}
 
                                         </span>
 
@@ -410,6 +541,10 @@ function Recovery() {
 
                                 )}
 
+
+                                {/* ==================================
+                                    MESSAGE REFUSÉ
+                                ================================== */}
 
                                 {request.status === "Refusée" && (
 
@@ -419,8 +554,9 @@ function Recovery() {
 
                                         <span>
 
-                                            Cette demande de récupération
-                                            a été refusée.
+                                            {t(
+                                                "recovery.messages.refused"
+                                            )}
 
                                         </span>
 
@@ -428,16 +564,13 @@ function Recovery() {
 
                                 )}
 
-
                             </div>
 
                         ))}
 
-
                     </div>
 
                 )}
-
 
             </div>
 

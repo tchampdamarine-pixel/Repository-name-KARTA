@@ -32,23 +32,258 @@
     "declareFound": "Report a found document",
     "search": "Search"
   },
-    "lostDocument": {
-  "title": "Report a lost document",
-  "description": "Report your lost document to make it easier to recover.",
-  "documentType": "Document type",
-  "chooseType": "Choose a type",
-  "documentNumber": "Document number",
-  "documentNumberPlaceholder": "Document number",
-  "lossPlace": "Place of loss",
-  "lossPlacePlaceholder": "Where the document was lost",
-  "lossDate": "Date of loss",
-  "descriptionLabel": "Description",
-  "descriptionPlaceholder": "Additional information",
-  "submit": "Report loss",
-  "success": "Loss report successfully registered.",
-  "error": "Error while saving."
+"lostDocument": {
+    "title": "Report a lost document",
+    "description": "Report your lost document to make it easier to recover.",
+    "documentType": "Document type",
+    "chooseType": "Choose a type",
+    "documentNumber": "Document number",
+    "documentNumberPlaceholder": "Document number",
+    "lossPlace": "Place of loss",
+    "lossPlacePlaceholder": "Where the document was lost",
+    "lossDate": "Date of loss",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Additional information",
+    "submit": "Report loss",
+    "success": "Loss report successfully registered.",
+    "error": "Error while saving.",
+
+    "clearDocumentType": "Clear document type",
+    "clearDocumentNumber": "Clear document number",
+    "clearLossPlace": "Clear place of loss",
+    "clearLossDate": "Clear loss date",
+    "clearDescription": "Clear description",
+
+    "types": {
+        "cni": "National Identity Card",
+        "passport": "Passport",
+        "driverLicense": "Driver's License",
+        "studentCard": "Student Card",
+        "other": "Other"
     },
-  
+
+    "otherDocumentType": "Specify the document type",
+    "chooseOtherDocument": "Choose a document",
+
+    "otherTypes": {
+        "residenceCard": "Residence card",
+        "professionalCard": "Professional ID card",
+        "voterCard": "Voter card",
+        "identificationCard": "Identification card",
+        "birthCertificate": "Birth certificate",
+        "marriageCertificate": "Marriage certificate",
+        "insuranceCard": "Insurance card",
+        "veteranCard": "Veteran card",
+        "otherOfficialDocument": "Other official document"
+    },
+
+    "specifyOtherDocument": "Specify the document type",
+    "specifyOtherDocumentPlaceholder": "Example: Professional ID card",
+    "clearOtherDocumentType": "Clear document type",
+    "clearCustomDocumentType": "Clear custom document type"
+},
+
+  "foundDocument": {
+    "title": "Report a found document",
+    "description": "Report a found document to help its owner recover it.",
+    "documentType": "Document type",
+    "chooseType": "Choose a type",
+    "documentNumber": "Document number",
+    "documentNumberPlaceholder": "Example: ID123456",
+    "placeFound": "Place found",
+    "placeFoundPlaceholder": "Where the document was found",
+    "dateFound": "Date found",
+    "submit": "Save found document",
+    "success": "Found document successfully registered.",
+    "error": "Error while saving.",
+
+    "clearDocumentType": "Clear document type",
+    "clearDocumentNumber": "Clear document number",
+    "clearPlace": "Clear place",
+    "clearDate": "Clear date",
+
+    "types": {
+      "cni": "National Identity Card",
+      "passport": "Passport",
+      "driverLicense": "Driver's License",
+      "studentCard": "Student Card",
+      "other": "Other"
+    },
+
+    "otherDocumentType": "Specify the document type",
+    "otherDocumentTypePlaceholder": "Example: Professional ID card",
+    "clearOtherDocumentType": "Clear document type"
+  },
+
+ "otherTypes": {
+"professionalCard": "Professional ID card",
+"healthCard": "Health insurance card",
+"voterCard": "Voter card",
+"residenceCard": "Residence card",
+"workCard": "Work ID card",
+"identificationCard": "Identification card",
+"birthCertificate": "Birth certificate",
+"marriageCertificate": "Marriage certificate",
+"insuranceCard": "Insurance card",
+"veteranCard": "Veteran card",
+"otherOfficialDocument": "Other official document"
+},
+
+  "notifications": {
+    "title": "Notifications",
+    "description": "View important information about your official documents.",
+    "loading": "Loading notifications...",
+    "unreadOne": "unread notification",
+    "unreadMany": "unread notifications",
+    "emptyTitle": "No notifications",
+    "emptyMessage": "You have no notifications at the moment.",
+    "notification": "Notification",
+    "new": "New",
+    "markAsRead": "Mark as read",
+    "alreadyRead": "Already read"
+  },
+
+  "profile": {
+    "title": "My Profile",
+    "loading": "Loading...",
+    "lastName": "Last name",
+    "firstName": "First name",
+    "email": "Email",
+    "phone": "Phone",
+    "save": "Save",
+    "success": "Profile updated successfully",
+    "clearLastName": "Clear last name",
+    "clearFirstName": "Clear first name",
+    "clearPhone": "Clear phone number"
+  },
+
+  "search": {
+    "title": "Search for a document",
+    "description": "Search for your document using the number written on it.",
+    "documentType": "Document type",
+    "allTypes": "All types",
+    "documentNumber": "Document number",
+    "documentNumberPlaceholder": "Enter the document number",
+    "searchButton": "Search",
+
+    "notFound": "No matching document found.",
+    "searchError": "Error while searching.",
+    "errorHandoverPoints": "Unable to load handover points.",
+
+    "documentFound": "Document found",
+    "type": "Type",
+    "number": "Number",
+    "place": "Location",
+
+    "matchDescription": "A match exists. You can now submit a recovery request.",
+
+    "whatsapp": "Contact via WhatsApp",
+    "sms": "Send SMS",
+
+    "whatsappMessage": "Hello, I am contacting you through KARTA regarding the document {{number}} that you found.",
+    "smsMessage": "Hello, I am contacting you through KARTA regarding the document {{number}} that you found.",
+
+    "requestRecovery": "Request recovery",
+    "recoveryRequest": "Recovery request",
+
+    "desiredDate": "Desired date",
+    "desiredTime": "Desired time",
+    "handoverPoint": "Handover point",
+    "choosePoint": "Choose a point",
+    "loading": "Loading...",
+
+    "sendRequest": "Send request",
+
+    "invalidMatch": "No valid match was found for this document.",
+    "validationCode": "Your validation code is",
+    "recoveryError": "Error creating the request.",
+
+    "clearType": "Clear document type",
+    "clearNumber": "Clear number",
+    "clearDate": "Clear date",
+    "clearTime": "Clear time",
+    "clearPoint": "Clear handover point"
+  },
+
+  "matches": {
+    "title": "Matches",
+    "description": "Management of lost and found documents.",
+    "loading": "Loading matches...",
+    "empty": "No matches found.",
+    "lostDocument": "Lost document",
+    "foundDocument": "Found document",
+    "owner": "Owner",
+    "email": "Email"
+  },
+
+  "myMatches": {
+    "title": "My Matches",
+    "description": "Find found documents matching your reports.",
+    "loading": "Loading matches...",
+    "loadError": "Unable to load your matches.",
+    "error": "Error",
+    "emptyTitle": "No Matches",
+    "emptyMessage": "No found document currently matches your lost documents.",
+    "matchFound": "Match found",
+    "status": "Status",
+    "statusFinished": "Recovery completed",
+    "statusRefused": "Match refused",
+    "statusAvailable": "Match available",
+    "lostDocument": "Lost document",
+    "lostNumber": "Lost number",
+    "foundDocument": "Found document",
+    "foundNumber": "Found number",
+    "createdAt": "Created on",
+    "notProvided": "Not provided",
+    "organizeRecovery": "Organize recovery",
+    "alreadyRecovered": "This document has already been successfully recovered.",
+    "noLongerAvailable": "This match is no longer available."
+  },
+
+  "recovery": {
+    "title": "My recovery requests",
+    "description": "View your recovery requests and their current status here.",
+    "loading": "Loading your requests...",
+    "loadError": "Unable to load your recovery requests.",
+    "request": "Request",
+    "match": "Match",
+    "date": "Date",
+    "time": "Time",
+    "handoverPoint": "Handover point",
+    "address": "Address",
+    "validationCode": "Validation code",
+    "notDefined": "Not defined",
+
+    "status": {
+      "accepted": "Accepted",
+      "refused": "Refused",
+      "pending": "Pending"
+    },
+
+    "empty": {
+      "title": "You do not have any recovery requests yet.",
+      "description": "Search for a document to start a recovery request."
+    },
+
+    "messages": {
+      "pending": "Your request is awaiting validation.",
+      "accepted": "The handover of your document has been successfully confirmed.",
+      "refused": "This recovery request has been refused."
+    }
+  },
+
+  "validateRecovery": {
+    "title": "Handover validation",
+    "description": "Confirm the handover of the found document using the validation code provided by KARTA.",
+    "codeLabel": "Validation code",
+    "placeholder": "Example: KR-192568",
+    "clear": "Clear code",
+    "validating": "Validating...",
+    "confirm": "Confirm handover",
+    "emptyCode": "Please enter the validation code.",
+    "success": "Handover confirmed successfully.",
+    "error": "Error while validating the handover."
+  },
 
   "common": {
     "lightMode": "Light mode",

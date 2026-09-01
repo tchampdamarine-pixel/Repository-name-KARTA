@@ -7,6 +7,8 @@ import {
     FaEnvelope
 } from "react-icons/fa";
 
+import { useTranslation } from "react-i18next";
+
 import {
     getNotifications,
     markNotificationAsRead
@@ -16,6 +18,8 @@ import "../styles/notifications.css";
 
 
 function Notifications() {
+
+    const { t, i18n } = useTranslation();
 
     const [notifications, setNotifications] = useState([]);
 
@@ -61,19 +65,14 @@ function Notifications() {
 
     useEffect(() => {
 
-        // Première récupération
         loadNotifications();
 
-
-        // Actualisation automatique toutes les 10 secondes
         const interval = setInterval(() => {
 
             loadNotifications();
 
         }, 10000);
 
-
-        // Nettoyage
         return () => {
 
             clearInterval(interval);
@@ -104,8 +103,6 @@ function Notifications() {
 
             await markNotificationAsRead(id);
 
-
-            // Mise à jour immédiate de l'écran
             setNotifications(
                 previousNotifications =>
                     previousNotifications.map(
@@ -118,7 +115,6 @@ function Notifications() {
                                 : notification
                     )
             );
-
 
         } catch (error) {
 
@@ -133,21 +129,29 @@ function Notifications() {
 
 
     // ======================================
-    // Chargement initial
+    // CHARGEMENT
     // ======================================
 
     if (loading) {
 
         return (
 
-            <div className="dashboard">
+            <div className="notifications-page">
 
-                <div className="card">
+                <div className="notifications-header">
 
-                    <FaBell />
+                    <h1>
+
+                        <FaBell />
+
+                        {t("notifications.title")}
+
+                    </h1>
 
                     <p>
-                        Chargement des notifications...
+
+                        {t("notifications.loading")}
+
                     </p>
 
                 </div>
@@ -160,29 +164,32 @@ function Notifications() {
 
 
     // ======================================
-    // Affichage
+    // AFFICHAGE
     // ======================================
 
     return (
 
-        <div className="dashboard">
+        <div className="notifications-page">
 
 
-            <div className="dashboard-header">
+            {/* ==================================
+                EN-TÊTE
+            ================================== */}
+
+            <div className="notifications-header">
 
                 <h1>
 
                     <FaBell />
 
-                    Notifications
+                    {t("notifications.title")}
 
                 </h1>
 
 
                 <p>
 
-                    Consultez les informations importantes
-                    concernant vos documents officiels.
+                    {t("notifications.description")}
 
                 </p>
 
@@ -193,7 +200,6 @@ function Notifications() {
 
                 <div className="notification-counter">
 
-
                     <strong>
 
                         {unreadCount}
@@ -202,9 +208,10 @@ function Notifications() {
 
                     <span>
 
-                        notification
-                        {unreadCount > 1 ? "s" : ""} non lue
-                        {unreadCount > 1 ? "s" : ""}
+                        {unreadCount === 1
+                            ? t("notifications.unreadOne")
+                            : t("notifications.unreadMany")
+                        }
 
                     </span>
 
@@ -219,21 +226,19 @@ function Notifications() {
 
             {notifications.length === 0 ? (
 
-                <div className="card">
+                <div className="no-notifications">
+
+                    <FaBell />
 
                     <h3>
 
-                        <FaBell />
-
-                        Aucune notification
+                        {t("notifications.emptyTitle")}
 
                     </h3>
 
-
                     <p>
 
-                        Vous n'avez aucune notification
-                        pour le moment.
+                        {t("notifications.emptyMessage")}
 
                     </p>
 
@@ -241,7 +246,7 @@ function Notifications() {
 
             ) : (
 
-                <div className="stats">
+                <div className="notifications-list">
 
                     {notifications.map(
                         (notification) => {
@@ -257,14 +262,15 @@ function Notifications() {
                                 <div
                                     className={
                                         unread
-                                            ? "card notification-unread"
-                                            : "card notification-read"
+                                            ? "notification-card unread"
+                                            : "notification-card"
                                     }
                                     key={notification.id}
                                 >
 
+
                                     {/* ==================================
-                                        EN-TÊTE
+                                        TITRE
                                     ================================== */}
 
                                     <h3>
@@ -276,16 +282,18 @@ function Notifications() {
                                             <FaEnvelopeOpen />
                                         }
 
-                                        {" "}
+                                        <span>
 
-                                        Notification
+                                            {t("notifications.notification")}
+
+                                        </span>
 
 
                                         {unread && (
 
                                             <span className="notification-badge">
 
-                                                Nouvelle
+                                                {t("notifications.new")}
 
                                             </span>
 
@@ -316,7 +324,9 @@ function Notifications() {
                                             {new Date(
                                                 notification.created_at
                                             ).toLocaleString(
-                                                "fr-FR"
+                                                i18n.language === "en"
+                                                    ? "en-US"
+                                                    : "fr-FR"
                                             )}
 
                                         </small>
@@ -342,7 +352,7 @@ function Notifications() {
 
                                             {" "}
 
-                                            Marquer comme lu
+                                            {t("notifications.markAsRead")}
 
                                         </button>
 
@@ -357,7 +367,7 @@ function Notifications() {
 
                                             {" "}
 
-                                            Déjà lue
+                                            {t("notifications.alreadyRead")}
 
                                         </div>
 
@@ -382,4 +392,3 @@ function Notifications() {
 
 
 export default Notifications;
-

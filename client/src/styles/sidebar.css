@@ -3,13 +3,7 @@
    Responsive Desktop / Tablette / Mobile
 ========================================================= */
 
-
-/* =========================================================
-   SIDEBAR PRINCIPALE
-========================================================= */
-
 .sidebar {
-
     position: fixed;
 
     top: 75px;
@@ -21,8 +15,9 @@
     display: flex;
     flex-direction: column;
 
-    background: #ffffff;
+    box-sizing: border-box;
 
+    background: #ffffff;
     color: #111827;
 
     overflow-x: hidden;
@@ -30,12 +25,9 @@
 
     z-index: 999;
 
-    box-sizing: border-box;
-
     transition:
         width 0.3s ease,
         transform 0.3s ease;
-
 }
 
 
@@ -44,22 +36,18 @@
 ========================================================= */
 
 .sidebar.open {
-
     width: 260px;
-
 }
 
 
 /* =========================================================
-   SIDEBAR FERMÉE
+   SIDEBAR FERMEE
 ========================================================= */
 
 .sidebar.closed {
-
     width: 0;
 
     overflow: hidden;
-
 }
 
 
@@ -68,35 +56,25 @@
 ========================================================= */
 
 .sidebar-logo {
-
-    flex-shrink: 0;
+    width: 100%;
 
     padding: 25px 20px;
 
-    text-align: center;
+    box-sizing: border-box;
 
-    background:
-        linear-gradient(
-            135deg,
-            #2563eb,
-            #7c3aed
-        );
-
+    flex-shrink: 0;
 }
 
 
 .sidebar-logo h2 {
-
     margin: 0;
 
-    color: white;
+    color: #1e3a8a;
 
     font-size: 24px;
-
     font-weight: 900;
 
     letter-spacing: 2px;
-
 }
 
 
@@ -105,11 +83,9 @@
 ========================================================= */
 
 .sidebar-menu {
-
     width: 100%;
 
     display: flex;
-
     flex-direction: column;
 
     gap: 8px;
@@ -118,18 +94,17 @@
 
     box-sizing: border-box;
 
+    flex: 1;
 }
 
 
 /* =========================================================
-   LIENS + BOUTON DÉCONNEXION
+   LIENS + DECONNEXION
 ========================================================= */
 
 .sidebar-menu a,
 .logout-sidebar {
-
     width: 100%;
-
     min-height: 46px;
 
     display: flex;
@@ -138,12 +113,11 @@
 
     gap: 12px;
 
-    padding: 12px 14px;
-
     box-sizing: border-box;
 
-    border: none;
+    padding: 12px 14px;
 
+    border: none;
     border-radius: 10px;
 
     background: transparent;
@@ -153,20 +127,16 @@
     text-decoration: none;
 
     font-family: inherit;
-
     font-size: 14px;
 
-    font-weight: 500;
-
-    text-align: left;
-
     cursor: pointer;
+
+    flex-shrink: 0;
 
     transition:
         background 0.2s ease,
         color 0.2s ease,
         transform 0.2s ease;
-
 }
 
 
@@ -176,14 +146,30 @@
 
 .sidebar-menu a svg,
 .logout-sidebar svg {
-
     width: 18px;
     height: 18px;
 
     min-width: 18px;
 
-    flex-shrink: 0;
+    display: block;
 
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   TEXTE
+========================================================= */
+
+.sidebar-menu a span,
+.logout-sidebar span {
+    min-width: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
 }
 
 
@@ -191,13 +177,10 @@
    HOVER
 ========================================================= */
 
-.sidebar-menu a:hover,
-.logout-sidebar:hover {
-
+.sidebar-menu a:hover {
     background: #eff6ff;
 
     color: #2563eb;
-
 }
 
 
@@ -206,27 +189,21 @@
 ========================================================= */
 
 .sidebar-menu a.active {
+    background: #e0e7ff;
 
-    background:
-        linear-gradient(
-            135deg,
-            #2563eb,
-            #7c3aed
-        );
+    color: #2563eb;
 
-    color: white;
-
+    font-weight: 600;
 }
 
 
 /* =========================================================
-   BADGE NOTIFICATION
+   NOTIFICATIONS
 ========================================================= */
 
 .sidebar-notification-badge {
-
-    min-width: 21px;
-    height: 21px;
+    min-width: 20px;
+    height: 20px;
 
     display: flex;
 
@@ -237,6 +214,8 @@
 
     padding: 0 5px;
 
+    box-sizing: border-box;
+
     border-radius: 999px;
 
     background: #ef4444;
@@ -244,79 +223,79 @@
     color: white;
 
     font-size: 11px;
-
     font-weight: 700;
 
     line-height: 1;
-
 }
 
 
 /* =========================================================
-   DÉCONNEXION
+   DECONNEXION
 ========================================================= */
 
 .logout-sidebar {
+    margin-top: auto;
 
-    margin-top: 5px;
+    background: #fee2e2;
 
     color: #dc2626;
-
 }
 
 
 .logout-sidebar:hover {
+    background: #fecaca;
 
-    background: #fef2f2;
-
-    color: #dc2626;
-
+    color: #b91c1c;
 }
 
 
 /* =========================================================
-   MODE SOMBRE
+   DARK MODE
 ========================================================= */
 
 body.dark-mode .sidebar {
-
     background: #111827;
 
     color: #f9fafb;
+}
 
+
+body.dark-mode .sidebar-logo h2 {
+    color: #93c5fd;
 }
 
 
 body.dark-mode .sidebar-menu a,
 body.dark-mode .logout-sidebar {
-
     color: #d1d5db;
-
 }
 
 
 body.dark-mode .sidebar-menu a:hover {
-
     background: #1f2937;
 
-    color: #60a5fa;
-
+    color: #93c5fd;
 }
 
 
 body.dark-mode .sidebar-menu a.active {
+    background: #1e3a8a;
 
-    color: white;
+    color: #bfdbfe;
+}
 
+
+body.dark-mode .logout-sidebar {
+    background: #451a1a;
+
+    color: #fca5a5;
 }
 
 
 body.dark-mode .logout-sidebar:hover {
+    background: #7f1d1d;
 
-    background: #2a1717;
-
-    color: #f87171;
-
+    color: #fecaca;
 }
 
 
@@ -327,68 +306,15 @@ body.dark-mode .logout-sidebar:hover {
 @media (max-width: 1024px) {
 
     .sidebar {
-
-        width: 230px;
-
+        width: 240px;
     }
-
 
     .sidebar.open {
-
-        width: 230px;
-
+        width: 240px;
     }
 
-
     .sidebar-menu {
-
         padding: 16px;
-
-        gap: 7px;
-
-    }
-
-
-    .sidebar-menu a,
-    .logout-sidebar {
-
-        min-height: 45px;
-
-        padding: 11px 12px;
-
-    }
-
-}
-
-
-/* =========================================================
-   TABLETTE PETITE
-========================================================= */
-
-@media (max-width: 900px) {
-
-    .sidebar {
-
-        top: 70px;
-
-        height: calc(100vh - 70px);
-
-        width: 220px;
-
-    }
-
-
-    .sidebar.open {
-
-        width: 220px;
-
-    }
-
-
-    .sidebar-menu {
-
-        padding: 14px;
-
     }
 
 }
@@ -408,9 +334,12 @@ body.dark-mode .logout-sidebar:hover {
 
         height: calc(100vh - 65px);
 
-        box-shadow:
-            8px 0 25px rgba(0, 0, 0, 0.15);
+        transform: translateX(0);
 
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        box-shadow: none;
     }
 
 
@@ -418,6 +347,8 @@ body.dark-mode .logout-sidebar:hover {
 
         width: min(240px, 85vw);
 
+        box-shadow:
+            8px 0 25px rgba(0, 0, 0, 0.15);
     }
 
 
@@ -425,13 +356,13 @@ body.dark-mode .logout-sidebar:hover {
 
         width: 0;
 
+        box-shadow: none;
     }
 
 
     .sidebar-logo {
 
         padding: 18px 15px;
-
     }
 
 
@@ -440,18 +371,14 @@ body.dark-mode .logout-sidebar:hover {
         font-size: 21px;
 
         letter-spacing: 1.5px;
-
     }
 
 
     .sidebar-menu {
 
-        width: 100%;
-
         padding: 14px;
 
         gap: 7px;
-
     }
 
 
@@ -465,9 +392,6 @@ body.dark-mode .logout-sidebar:hover {
         gap: 12px;
 
         font-size: 14px;
-
-        border-radius: 10px;
-
     }
 
 
@@ -475,16 +399,14 @@ body.dark-mode .logout-sidebar:hover {
     .logout-sidebar svg {
 
         width: 17px;
-
         height: 17px;
-
     }
 
 }
 
 
 /* =========================================================
-   PETITS TÉLÉPHONES
+   PETITS TELEPHONES
 ========================================================= */
 
 @media (max-width: 480px) {
@@ -492,7 +414,6 @@ body.dark-mode .logout-sidebar:hover {
     .sidebar.open {
 
         width: min(220px, 85vw);
-
     }
 
 
@@ -501,7 +422,6 @@ body.dark-mode .logout-sidebar:hover {
         padding: 10px;
 
         gap: 6px;
-
     }
 
 
@@ -515,7 +435,6 @@ body.dark-mode .logout-sidebar:hover {
         gap: 10px;
 
         font-size: 13px;
-
     }
 
 
@@ -523,30 +442,35 @@ body.dark-mode .logout-sidebar:hover {
     .logout-sidebar svg {
 
         width: 16px;
-
         height: 16px;
-
     }
 
 
     .sidebar-logo {
 
         padding: 16px 12px;
-
     }
 
 
     .sidebar-logo h2 {
 
         font-size: 19px;
+    }
 
+
+    .sidebar-notification-badge {
+
+        min-width: 19px;
+        height: 19px;
+
+        font-size: 10px;
     }
 
 }
 
 
 /* =========================================================
-   TRÈS PETITS TÉLÉPHONES
+   TRES PETITS TELEPHONES
 ========================================================= */
 
 @media (max-width: 360px) {
@@ -554,7 +478,6 @@ body.dark-mode .logout-sidebar:hover {
     .sidebar.open {
 
         width: 210px;
-
     }
 
 
@@ -562,23 +485,35 @@ body.dark-mode .logout-sidebar:hover {
 
         padding: 8px;
 
+        gap: 5px;
     }
 
 
     .sidebar-menu a,
     .logout-sidebar {
 
+        min-height: 42px;
+
         padding: 10px;
 
-        font-size: 12px;
+        gap: 9px;
 
+        font-size: 12px;
+    }
+
+
+    .sidebar-menu a svg,
+    .logout-sidebar svg {
+
+        width: 15px;
+        height: 15px;
     }
 
 }
 
 
 /* =========================================================
-   ACCESSIBILITÉ
+   REDUCTION DES ANIMATIONS
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -588,7 +523,6 @@ body.dark-mode .logout-sidebar:hover {
     .logout-sidebar {
 
         transition: none;
-
     }
 
 }

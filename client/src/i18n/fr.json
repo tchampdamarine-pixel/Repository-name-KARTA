@@ -4,6 +4,7 @@
     "profile": "Profil",
     "logout": "Déconnexion"
   },
+
   "sidebar": {
     "dashboard": "Tableau de bord",
     "lostDocuments": "Pièces perdues",
@@ -16,6 +17,7 @@
     "profile": "Profil",
     "logout": "Déconnexion"
   },
+
   "dashboard": {
     "welcome": "Bienvenue",
     "defaultUser": "Utilisateur",
@@ -30,26 +32,263 @@
     "declareFound": "Déclarer une trouvaille",
     "search": "Rechercher"
   },
+
   "lostDocument": {
-  "title": "Déclarer une pièce perdue",
-  "description": "Signalez votre document perdu afin de faciliter sa récupération.",
-  "documentType": "Type de document",
-  "chooseType": "Choisir un type",
-  "documentNumber": "Numéro du document",
-  "documentNumberPlaceholder": "Numéro de la pièce",
-  "lossPlace": "Lieu de perte",
-  "lossPlacePlaceholder": "Lieu où le document a été perdu",
-  "lossDate": "Date de perte",
-  "descriptionLabel": "Description",
-  "descriptionPlaceholder": "Informations complémentaires",
-  "submit": "Déclarer la perte",
-  "success": "Déclaration de perte enregistrée avec succès.",
-  "error": "Erreur lors de l'enregistrement."
+    "title": "Déclarer une pièce perdue",
+    "description": "Signalez votre document perdu afin de faciliter sa récupération.",
+    "documentType": "Type de document",
+    "chooseType": "Choisir un type",
+    "documentNumber": "Numéro du document",
+    "documentNumberPlaceholder": "Numéro de la pièce",
+    "lossPlace": "Lieu de perte",
+    "lossPlacePlaceholder": "Lieu où le document a été perdu",
+    "lossDate": "Date de perte",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Informations complémentaires",
+    "submit": "Déclarer la perte",
+    "success": "Déclaration de perte enregistrée avec succès.",
+    "error": "Erreur lors de l'enregistrement.",
+
+    "clearDocumentType": "Effacer le type de document",
+    "clearDocumentNumber": "Effacer le numéro du document",
+    "clearLossPlace": "Effacer le lieu de perte",
+    "clearLossDate": "Effacer la date de perte",
+    "clearDescription": "Effacer la description",
+
+    "types": {
+        "cni": "Carte Nationale d'Identité",
+        "passport": "Passeport",
+        "driverLicense": "Permis de conduire",
+        "studentCard": "Carte d'étudiant",
+        "other": "Autre"
+    },
+
+    "otherDocumentType": "Précisez le type de document",
+    "chooseOtherDocument": "Choisir un document",
+
+    "otherTypes": {
+        "residenceCard": "Carte de séjour",
+        "professionalCard": "Carte professionnelle",
+        "voterCard": "Carte d'électeur",
+        "identificationCard": "Carte d'identification",
+        "birthCertificate": "Acte de naissance",
+        "marriageCertificate": "Acte de mariage",
+        "insuranceCard": "Carte d'assurance",
+        "veteranCard": "Carte d'ancien combattant",
+        "otherOfficialDocument": "Autre document officiel"
+    },
+
+    "specifyOtherDocument": "Précisez le type de document",
+    "specifyOtherDocumentPlaceholder": "Exemple : Carte professionnelle",
+    "clearOtherDocumentType": "Effacer le type de document",
+    "clearCustomDocumentType": "Effacer le type de document personnalisé"
 },
+  "foundDocument": {
+    "title": "Déclarer une pièce retrouvée",
+    "description": "Signalez une pièce retrouvée afin de permettre à son propriétaire de la récupérer.",
+    "documentType": "Type de document",
+    "chooseType": "Choisir un type",
+    "documentNumber": "Numéro du document",
+    "documentNumberPlaceholder": "Exemple : ID123456",
+    "placeFound": "Lieu de découverte",
+    "placeFoundPlaceholder": "Lieu où le document a été retrouvé",
+    "dateFound": "Date de découverte",
+    "submit": "Enregistrer la pièce retrouvée",
+    "success": "Pièce retrouvée enregistrée avec succès.",
+    "error": "Erreur lors de l'enregistrement.",
+
+    "clearDocumentType": "Effacer le type de document",
+    "clearDocumentNumber": "Effacer le numéro du document",
+    "clearPlace": "Effacer le lieu",
+    "clearDate": "Effacer la date",
+
+    "types": {
+      "cni": "Carte Nationale d'Identité",
+      "passport": "Passeport",
+      "driverLicense": "Permis de conduire",
+      "studentCard": "Carte d'étudiant",
+      "other": "Autre"
+    },
+
+    "otherDocumentType": "Précisez le type de document",
+    "otherDocumentTypePlaceholder": "Exemple : Carte professionnelle",
+    "clearOtherDocumentType": "Effacer le type de document"
+  },
+    "otherTypes": {
+"professionalCard": "Carte professionnelle",
+"healthCard": "Carte d'assurance maladie",
+"voterCard": "Carte d'électeur",
+"residenceCard": "Carte de séjour",
+"workCard": "Carte professionnelle de travail",
+"identificationCard": "Carte d'identification",
+"birthCertificate": "Acte de naissance",
+"marriageCertificate": "Acte de mariage",
+"insuranceCard": "Carte d'assurance",
+"veteranCard": "Carte d'ancien combattant",
+"otherOfficialDocument": "Autre document officiel"
+},
+  
+
+  "notifications": {
+    "title": "Notifications",
+    "description": "Consultez les informations importantes concernant vos documents officiels.",
+    "loading": "Chargement des notifications...",
+    "unreadOne": "notification non lue",
+    "unreadMany": "notifications non lues",
+    "emptyTitle": "Aucune notification",
+    "emptyMessage": "Vous n'avez aucune notification pour le moment.",
+    "notification": "Notification",
+    "new": "Nouvelle",
+    "markAsRead": "Marquer comme lu",
+    "alreadyRead": "Déjà lue"
+  },
+
+  "profile": {
+    "title": "Mon Profil",
+    "loading": "Chargement...",
+    "lastName": "Nom",
+    "firstName": "Prénom",
+    "email": "Email",
+    "phone": "Téléphone",
+    "save": "Enregistrer",
+    "success": "Profil mis à jour avec succès",
+    "clearLastName": "Effacer le nom",
+    "clearFirstName": "Effacer le prénom",
+    "clearPhone": "Effacer le téléphone"
+  },
+
+  "search": {
+    "title": "Rechercher un document",
+    "description": "Recherchez votre document grâce au numéro inscrit dessus.",
+    "documentType": "Type de document",
+    "allTypes": "Tous les types",
+    "documentNumber": "Numéro du document",
+    "documentNumberPlaceholder": "Entrer le numéro du document",
+    "searchButton": "Rechercher",
+
+    "notFound": "Aucun document correspondant trouvé.",
+    "searchError": "Erreur lors de la recherche.",
+    "errorHandoverPoints": "Impossible de charger les points de remise.",
+
+    "documentFound": "Document retrouvé",
+    "type": "Type",
+    "number": "Numéro",
+    "place": "Lieu",
+
+    "matchDescription": "Une correspondance existe. Vous pouvez maintenant effectuer une demande de récupération.",
+
+    "whatsapp": "Contacter via WhatsApp",
+    "sms": "Envoyer un SMS",
+
+    "whatsappMessage": "Bonjour, je vous contacte via KARTA concernant le document {{number}} que vous avez retrouvé.",
+    "smsMessage": "Bonjour, je vous contacte via KARTA concernant le document {{number}} que vous avez retrouvé.",
+
+    "requestRecovery": "Demander la récupération",
+    "recoveryRequest": "Demande de récupération",
+
+    "desiredDate": "Date souhaitée",
+    "desiredTime": "Heure souhaitée",
+    "handoverPoint": "Point de remise",
+    "choosePoint": "Choisir un point",
+    "loading": "Chargement...",
+
+    "sendRequest": "Envoyer la demande",
+
+    "invalidMatch": "Aucune correspondance valide n'a été trouvée pour ce document.",
+    "validationCode": "Votre code de validation est",
+    "recoveryError": "Erreur lors de la création de la demande.",
+
+    "clearType": "Effacer le type",
+    "clearNumber": "Effacer le numéro",
+    "clearDate": "Effacer la date",
+    "clearTime": "Effacer l'heure",
+    "clearPoint": "Effacer le point de remise"
+  },
+
+  "matches": {
+    "title": "Correspondances",
+    "description": "Gestion des documents perdus et retrouvés.",
+    "loading": "Chargement des correspondances...",
+    "empty": "Aucune correspondance trouvée.",
+    "lostDocument": "Document perdu",
+    "foundDocument": "Document retrouvé",
+    "owner": "Propriétaire",
+    "email": "Email"
+  },
+
+  "myMatches": {
+    "title": "Mes correspondances",
+    "description": "Retrouvez les documents retrouvés correspondant à vos déclarations.",
+    "loading": "Chargement des correspondances...",
+    "loadError": "Impossible de charger vos correspondances.",
+    "error": "Erreur",
+    "emptyTitle": "Aucune correspondance",
+    "emptyMessage": "Aucun document retrouvé ne correspond actuellement à vos documents perdus.",
+    "matchFound": "Correspondance trouvée",
+    "status": "Statut",
+    "statusFinished": "Récupération terminée",
+    "statusRefused": "Correspondance refusée",
+    "statusAvailable": "Correspondance disponible",
+    "lostDocument": "Document perdu",
+    "lostNumber": "Numéro perdu",
+    "foundDocument": "Document retrouvé",
+    "foundNumber": "Numéro retrouvé",
+    "createdAt": "Créée le",
+    "notProvided": "Non renseigné",
+    "organizeRecovery": "Organiser la récupération",
+    "alreadyRecovered": "Ce document a déjà été récupéré avec succès.",
+    "noLongerAvailable": "Cette correspondance n'est plus disponible."
+  },
+
+  "recovery": {
+    "title": "Mes demandes de récupération",
+    "description": "Consultez ici vos demandes de récupération et leur état d'avancement.",
+    "loading": "Chargement de vos demandes...",
+    "loadError": "Impossible de charger vos demandes de récupération.",
+    "request": "Demande",
+    "match": "Correspondance",
+    "date": "Date",
+    "time": "Heure",
+    "handoverPoint": "Point de remise",
+    "address": "Adresse",
+    "validationCode": "Code de validation",
+    "notDefined": "Non défini",
+
+    "status": {
+      "accepted": "Acceptée",
+      "refused": "Refusée",
+      "pending": "En attente"
+    },
+
+    "empty": {
+      "title": "Vous n'avez encore aucune demande de récupération.",
+      "description": "Effectuez une recherche de document pour commencer une récupération."
+    },
+
+    "messages": {
+      "pending": "Votre demande est en attente de validation.",
+      "accepted": "La remise de votre document a été confirmée avec succès.",
+      "refused": "Cette demande de récupération a été refusée."
+    }
+  },
+
+  "validateRecovery": {
+    "title": "Validation de remise",
+    "description": "Confirmez la remise du document retrouvé avec le code de validation fourni par KARTA.",
+    "codeLabel": "Code de validation",
+    "placeholder": "Exemple : KR-192568",
+    "clear": "Effacer le code",
+    "validating": "Validation...",
+    "confirm": "Confirmer la remise",
+    "emptyCode": "Veuillez renseigner le code de validation.",
+    "success": "Remise confirmée avec succès.",
+    "error": "Erreur lors de la validation de la remise."
+  },
+
   "common": {
     "lightMode": "Mode clair",
     "darkMode": "Mode sombre",
     "french": "Français",
-    "english": "English"
+    "english": "Anglais"
   }
 }

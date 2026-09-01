@@ -28,17 +28,32 @@ function Navbar({ toggleSidebar, isOpen }) {
     // =====================================
     // CHANGEMENT DE LANGUE
     // =====================================
+const changeLanguage = async (language) => {
 
-    const changeLanguage = (language) => {
+    try {
 
-        i18n.changeLanguage(language);
+        await i18n.changeLanguage(language);
 
         localStorage.setItem(
             "language",
             language
         );
 
-    };
+        console.log(
+            "Langue actuelle :",
+            i18n.language
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Erreur changement de langue :",
+            error
+        );
+
+    }
+
+};
 
 
     // =====================================

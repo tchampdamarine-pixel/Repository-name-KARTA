@@ -307,3 +307,266 @@
     }
 
 }
+/* =========================================
+   DARK MODE — KARTA DOCUMENTS
+========================================= */
+
+
+/* =========================================
+   PAGE
+========================================= */
+
+body.dark-mode .document-container,
+body.dark-mode .document-page {
+
+    background:
+        linear-gradient(
+            135deg,
+            #0b0f19,
+            #111827,
+            #15112b
+        );
+
+    color: #f8fafc;
+
+}
+
+
+/* =========================================
+   EN-TÊTE
+========================================= */
+
+body.dark-mode .document-header {
+
+    background:
+        linear-gradient(
+            135deg,
+            #020617,
+            #172554,
+            #4c1d95
+        );
+
+    color: white;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, .45);
+
+}
+
+
+body.dark-mode .document-header h1 {
+
+    color: #ffffff;
+
+}
+
+
+body.dark-mode .document-header h1 svg {
+
+    color: #c4b5fd;
+
+}
+
+
+body.dark-mode .document-header p {
+
+    color: #dbeafe;
+
+}
+
+
+/* =========================================
+   FORMULAIRE
+========================================= */
+
+body.dark-mode .document-form {
+
+    background:
+        linear-gradient(
+            145deg,
+            #1a2233,
+            #1f2937
+        );
+
+    color: #f8fafc;
+
+    border: 1px solid #2d3748;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, .40);
+
+}
+
+
+/* =========================================
+   LABELS
+========================================= */
+
+body.dark-mode .document-form label {
+
+    color: #e5e7eb;
+
+}
+
+
+body.dark-mode .document-form label svg {
+
+    color: #a78bfa;
+
+}
+
+
+/* =========================================
+   CHAMPS
+========================================= */
+
+body.dark-mode .document-form input,
+body.dark-mode .document-form select,
+body.dark-mode .document-form textarea {
+
+    background: #0f172a;
+
+    color: #f8fafc;
+
+    border-color: #374151;
+
+}
+
+
+/* =========================================
+   PLACEHOLDER
+========================================= */
+
+body.dark-mode .document-form input::placeholder,
+body.dark-mode .document-form textarea::placeholder {
+
+    color: #94a3b8;
+
+}
+
+
+/* =========================================
+   FOCUS DES CHAMPS
+========================================= */
+
+body.dark-mode .document-form input:focus,
+body.dark-mode .document-form select:focus,
+body.dark-mode .document-form textarea:focus {
+
+    background: #111827;
+
+    color: #ffffff;
+
+    border-color: #8b5cf6;
+
+    box-shadow:
+        0 0 0 4px rgba(139, 92, 246, .18);
+
+}
+
+
+/* =========================================
+   OPTIONS SELECT
+========================================= */
+
+body.dark-mode .document-form select option {
+
+    background: #111827;
+
+    color: #f8fafc;
+
+}
+
+
+/* =========================================
+   BOUTON
+========================================= */
+
+body.dark-mode .document-form button {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed,
+            #9333ea
+        );
+
+    color: white;
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, .20);
+
+}
+
+
+body.dark-mode .document-form button:hover {
+
+    box-shadow:
+        0 12px 30px rgba(124, 58, 237, .35);
+
+}
+
+
+/* =========================================
+   MESSAGE DE SUCCÈS
+========================================= */
+
+body.dark-mode .message {
+
+    background:
+        linear-gradient(
+            135deg,
+            #052e2b,
+            #064e3b
+        );
+
+    border: 1px solid #10b981;
+
+    color: #d1fae5;
+
+    box-shadow:
+        0 8px 25px rgba(16, 185, 129, .12);
+
+}
+
+
+body.dark-mode .message h2 {
+
+    color: #6ee7b7;
+
+}
+
+
+/* =========================================
+   RESPONSIVE DARK MODE
+========================================= */
+
+@media(max-width:700px){
+
+    body.dark-mode .document-container,
+    body.dark-mode .document-page {
+
+        background:
+            linear-gradient(
+                135deg,
+                #0b0f19,
+                #111827,
+                #15112b
+            );
+
+    }
+
+
+    body.dark-mode .document-form {
+
+        background:
+            linear-gradient(
+                145deg,
+                #1a2233,
+                #1f2937
+            );
+
+    }
+
+}

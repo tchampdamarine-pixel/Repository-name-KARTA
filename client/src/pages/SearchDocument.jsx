@@ -16,8 +16,13 @@ import api from "../services/api";
 
 import "../styles/search.css";
 
+import { useTranslation } from "react-i18next";
+
 
 function SearchDocument() {
+
+    const { t } = useTranslation();
+
 
     // =====================================
     // RECHERCHE
@@ -91,7 +96,7 @@ function SearchDocument() {
                 );
 
                 setRecoveryMessage(
-                    "Impossible de charger les points de remise."
+                    t("search.errorHandoverPoints")
                 );
 
             } finally {
@@ -105,7 +110,7 @@ function SearchDocument() {
 
         loadHandoverPoints();
 
-    }, [showRecovery]);
+    }, [showRecovery, t]);
 
 
     // =====================================
@@ -208,7 +213,7 @@ function SearchDocument() {
             } else {
 
                 setMessage(
-                    "Aucun document correspondant trouvé."
+                    t("search.notFound")
                 );
 
             }
@@ -221,7 +226,7 @@ function SearchDocument() {
             );
 
             setMessage(
-                "Erreur lors de la recherche."
+                t("search.searchError")
             );
 
         }
@@ -243,7 +248,7 @@ function SearchDocument() {
         if (!result?.match_id) {
 
             setRecoveryMessage(
-                "Aucune correspondance valide n'a été trouvée pour ce document."
+                t("search.invalidMatch")
             );
 
             return;
@@ -272,7 +277,9 @@ function SearchDocument() {
 
             setRecoveryMessage(
 
-                `✅ ${response.data.message}. Votre code de validation est : ${response.data.validation_code}`
+                `✅ ${response.data.message}. ${t(
+                    "search.validationCode"
+                )} : ${response.data.validation_code}`
 
             );
 
@@ -298,7 +305,7 @@ function SearchDocument() {
 
                 error.response?.data?.message ||
 
-                "Erreur lors de la création de la demande."
+                t("search.recoveryError")
 
             );
 
@@ -326,15 +333,14 @@ function SearchDocument() {
 
                     <FaSearch />
 
-                    Rechercher un document
+                    {t("search.title")}
 
                 </h1>
 
 
                 <p>
 
-                    Recherchez votre document grâce
-                    au numéro inscrit dessus.
+                    {t("search.description")}
 
                 </p>
 
@@ -355,7 +361,7 @@ function SearchDocument() {
 
                 <label>
 
-                    Type de document
+                    {t("search.documentType")}
 
                 </label>
 
@@ -374,35 +380,35 @@ function SearchDocument() {
 
                         <option value="">
 
-                            Tous les types
+                            {t("search.allTypes")}
 
                         </option>
 
 
                         <option value="Carte Nationale d'Identité">
 
-                            Carte Nationale d'Identité
+                            {t("lostDocument.types.cni")}
 
                         </option>
 
 
                         <option value="Passeport">
 
-                            Passeport
+                            {t("lostDocument.types.passport")}
 
                         </option>
 
 
                         <option value="Permis de conduire">
 
-                            Permis de conduire
+                            {t("lostDocument.types.driverLicense")}
 
                         </option>
 
 
                         <option value="Carte d'étudiant">
 
-                            Carte d'étudiant
+                            {t("lostDocument.types.studentCard")}
 
                         </option>
 
@@ -421,7 +427,9 @@ function SearchDocument() {
                                 clearField("type")
                             }
 
-                            aria-label="Effacer le type"
+                            aria-label={t(
+                                "search.clearType"
+                            )}
 
                         >
 
@@ -438,7 +446,7 @@ function SearchDocument() {
 
                 <label>
 
-                    Numéro du document
+                    {t("search.documentNumber")}
 
                 </label>
 
@@ -455,7 +463,9 @@ function SearchDocument() {
 
                         onChange={handleChange}
 
-                        placeholder="Entrer le numéro du document"
+                        placeholder={t(
+                            "search.documentNumberPlaceholder"
+                        )}
 
                         required
 
@@ -474,7 +484,9 @@ function SearchDocument() {
                                 clearField("number")
                             }
 
-                            aria-label="Effacer le numéro"
+                            aria-label={t(
+                                "search.clearNumber"
+                            )}
 
                         >
 
@@ -493,7 +505,7 @@ function SearchDocument() {
 
                     <FaSearch />
 
-                    Rechercher
+                    {t("search.searchButton")}
 
                 </button>
 
@@ -528,14 +540,16 @@ function SearchDocument() {
 
                         <FaFileAlt />
 
-                        Document retrouvé
+                        {t("search.documentFound")}
 
                     </h2>
 
 
                     <p>
 
-                        <strong>Type :</strong>{" "}
+                        <strong>
+                            {t("search.type")} :
+                        </strong>{" "}
 
                         {result.document_type}
 
@@ -544,7 +558,9 @@ function SearchDocument() {
 
                     <p>
 
-                        <strong>Numéro :</strong>{" "}
+                        <strong>
+                            {t("search.number")} :
+                        </strong>{" "}
 
                         {result.document_number}
 
@@ -555,7 +571,9 @@ function SearchDocument() {
 
                         <FaMapMarkerAlt />
 
-                        <strong>Lieu :</strong>{" "}
+                        <strong>
+                            {t("search.place")} :
+                        </strong>{" "}
 
                         {result.place_found}
 
@@ -564,9 +582,7 @@ function SearchDocument() {
 
                     <p>
 
-                        Une correspondance existe.
-                        Vous pouvez maintenant effectuer
-                        une demande de récupération.
+                        {t("search.matchDescription")}
 
                     </p>
 
@@ -583,7 +599,13 @@ function SearchDocument() {
                                 /^0/,
                                 "237"
                             )}?text=${encodeURIComponent(
-                                `Bonjour, je vous contacte via KARTA concernant le document ${result.document_number} que vous avez retrouvé.`
+                                t(
+                                    "search.whatsappMessage",
+                                    {
+                                        number:
+                                            result.document_number
+                                    }
+                                )
                             )}`}
 
                             target="_blank"
@@ -594,7 +616,7 @@ function SearchDocument() {
 
                         >
 
-                            Contacter via WhatsApp
+                            {t("search.whatsapp")}
 
                         </a>
 
@@ -610,14 +632,20 @@ function SearchDocument() {
                         <a
 
                             href={`sms:${result.telephone}?body=${encodeURIComponent(
-                                `Bonjour, je vous contacte via KARTA concernant le document ${result.document_number} que vous avez retrouvé.`
+                                t(
+                                    "search.smsMessage",
+                                    {
+                                        number:
+                                            result.document_number
+                                    }
+                                )
                             )}`}
 
                             className="contact-button sms-button"
 
                         >
 
-                            Envoyer un SMS
+                            {t("search.sms")}
 
                         </a>
 
@@ -642,7 +670,7 @@ function SearchDocument() {
 
                         <FaCheckCircle />
 
-                        Demander la récupération
+                        {t("search.requestRecovery")}
 
                     </button>
 
@@ -666,7 +694,9 @@ function SearchDocument() {
 
                             <h3>
 
-                                Demande de récupération
+                                {t(
+                                    "search.recoveryRequest"
+                                )}
 
                             </h3>
 
@@ -677,7 +707,9 @@ function SearchDocument() {
 
                                 <FaCalendarAlt />
 
-                                Date souhaitée
+                                {t(
+                                    "search.desiredDate"
+                                )}
 
                             </label>
 
@@ -717,7 +749,9 @@ function SearchDocument() {
                                             )
                                         }
 
-                                        aria-label="Effacer la date"
+                                        aria-label={t(
+                                            "search.clearDate"
+                                        )}
 
                                     >
 
@@ -736,7 +770,9 @@ function SearchDocument() {
 
                                 <FaClock />
 
-                                Heure souhaitée
+                                {t(
+                                    "search.desiredTime"
+                                )}
 
                             </label>
 
@@ -776,7 +812,9 @@ function SearchDocument() {
                                             )
                                         }
 
-                                        aria-label="Effacer l'heure"
+                                        aria-label={t(
+                                            "search.clearTime"
+                                        )}
 
                                     >
 
@@ -795,7 +833,9 @@ function SearchDocument() {
 
                                 <FaMapMarkerAlt />
 
-                                Point de remise
+                                {t(
+                                    "search.handoverPoint"
+                                )}
 
                             </label>
 
@@ -820,7 +860,9 @@ function SearchDocument() {
 
                                     <option value="">
 
-                                        Choisir un point
+                                        {t(
+                                            "search.choosePoint"
+                                        )}
 
                                     </option>
 
@@ -829,7 +871,9 @@ function SearchDocument() {
 
                                         <option>
 
-                                            Chargement...
+                                            {t(
+                                                "search.loading"
+                                            )}
 
                                         </option>
 
@@ -876,7 +920,9 @@ function SearchDocument() {
                                             )
                                         }
 
-                                        aria-label="Effacer le point de remise"
+                                        aria-label={t(
+                                            "search.clearPoint"
+                                        )}
 
                                     >
 
@@ -897,7 +943,9 @@ function SearchDocument() {
 
                                 <FaCheckCircle />
 
-                                Envoyer la demande
+                                {t(
+                                    "search.sendRequest"
+                                )}
 
                             </button>
 
@@ -928,3 +976,4 @@ function SearchDocument() {
 
 
 export default SearchDocument;
+

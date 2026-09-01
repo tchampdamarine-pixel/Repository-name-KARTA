@@ -18,13 +18,16 @@ function LostDocument() {
 
     const { t } = useTranslation();
 
+
     const [formData, setFormData] = useState({
 
         document_type: "",
         document_number: "",
         loss_place: "",
         loss_date: "",
-        description: ""
+        description: "",
+        other_document_type: "",
+        custom_document_type: ""
 
     });
 
@@ -62,6 +65,10 @@ function LostDocument() {
     };
 
 
+    // =====================================
+    // ENREGISTRER LA PERTE
+    // =====================================
+
     const handleSubmit = async (e) => {
 
         e.preventDefault();
@@ -69,8 +76,50 @@ function LostDocument() {
 
         try {
 
+            /*
+             * Si "Autre" est sélectionné,
+             * on récupère le type choisi dans
+             * la deuxième liste.
+             *
+             * Si "Autre document officiel" est choisi,
+             * on utilise le type personnalisé.
+             */
+
+            let finalDocumentType =
+                formData.document_type;
+
+
+            if (formData.document_type === "Autre") {
+
+                if (
+                    formData.other_document_type ===
+                    "Autre document officiel"
+                ) {
+
+                    finalDocumentType =
+                        formData.custom_document_type;
+
+                } else {
+
+                    finalDocumentType =
+                        formData.other_document_type;
+
+                }
+
+            }
+
+
+            const dataToSend = {
+
+                ...formData,
+
+                document_type: finalDocumentType
+
+            };
+
+
             const response =
-                await createLostDocument(formData);
+                await createLostDocument(dataToSend);
 
 
             console.log(
@@ -80,7 +129,7 @@ function LostDocument() {
 
 
             setMessage(
-                "Déclaration de perte enregistrée avec succès."
+                t("lostDocument.success")
             );
 
 
@@ -90,7 +139,9 @@ function LostDocument() {
                 document_number: "",
                 loss_place: "",
                 loss_date: "",
-                description: ""
+                description: "",
+                other_document_type: "",
+                custom_document_type: ""
 
             });
 
@@ -124,7 +175,7 @@ function LostDocument() {
 
                 error.response?.data?.message ||
 
-                "Erreur lors de l'enregistrement."
+                t("lostDocument.error")
 
             );
 
@@ -138,26 +189,33 @@ function LostDocument() {
         <div className="document-container">
 
 
+            {/* =====================================
+                EN-TÊTE
+            ===================================== */}
+
             <div className="document-header">
 
                 <h1>
 
                     <FaFileAlt />
 
-                    Déclarer une pièce perdue
+                    {t("lostDocument.title")}
 
                 </h1>
 
 
                 <p>
 
-                    Signalez votre document perdu afin
-                    de faciliter sa récupération.
+                    {t("lostDocument.description")}
 
                 </p>
 
             </div>
 
+
+            {/* =====================================
+                MESSAGE
+            ===================================== */}
 
             {
                 message && (
@@ -171,6 +229,10 @@ function LostDocument() {
                 )
             }
 
+
+            {/* =====================================
+                FORMULAIRE
+            ===================================== */}
 
             <form
 
@@ -187,7 +249,7 @@ function LostDocument() {
 
                 <label>
 
-                    Type de document
+                    {t("lostDocument.documentType")}
 
                 </label>
 
@@ -208,42 +270,42 @@ function LostDocument() {
 
                         <option value="">
 
-                            Choisir un type
+                            {t("lostDocument.chooseType")}
 
                         </option>
 
 
                         <option value="Carte Nationale d'Identité">
 
-                            Carte Nationale d'Identité
+                            {t("lostDocument.types.cni")}
 
                         </option>
 
 
                         <option value="Passeport">
 
-                            Passeport
+                            {t("lostDocument.types.passport")}
 
                         </option>
 
 
                         <option value="Permis de conduire">
 
-                            Permis de conduire
+                            {t("lostDocument.types.driverLicense")}
 
                         </option>
 
 
                         <option value="Carte d'étudiant">
 
-                            Carte d'étudiant
+                            {t("lostDocument.types.studentCard")}
 
                         </option>
 
 
                         <option value="Autre">
 
-                            Autre
+                            {t("lostDocument.types.other")}
 
                         </option>
 
@@ -262,7 +324,11 @@ function LostDocument() {
                                 clearField("document_type")
                             }
 
-                            aria-label="Effacer le type de document"
+                            aria-label={
+                                t(
+                                    "lostDocument.clearDocumentType"
+                                )
+                            }
 
                         >
 
@@ -276,12 +342,250 @@ function LostDocument() {
 
 
                 {/* =====================================
-                    NUMERO DU DOCUMENT
+                    AUTRES PIÈCES OFFICIELLES
+                ===================================== */}
+
+                {formData.document_type === "Autre" && (
+
+                    <>
+
+                        <label>
+
+                            {t(
+                                "lostDocument.otherDocumentType"
+                            )}
+
+                        </label>
+
+
+                        <div className="input-with-clear">
+
+                            <select
+
+                                name="other_document_type"
+
+                                value={
+                                    formData.other_document_type
+                                }
+
+                                onChange={handleChange}
+
+                                required
+
+                            >
+
+                                <option value="">
+
+                                    {t(
+                                        "lostDocument.chooseOtherDocument"
+                                    )}
+
+                                </option>
+
+
+                                <option value="Carte de séjour">
+
+                                    {t(
+                                        "lostDocument.otherTypes.residenceCard"
+                                    )}
+
+                                </option>
+
+
+                                <option value="Carte professionnelle">
+
+                                    {t(
+                                        "lostDocument.otherTypes.professionalCard"
+                                    )}
+
+                                </option>
+
+
+                                <option value="Carte d'électeur">
+
+                                    {t(
+                                        "lostDocument.otherTypes.voterCard"
+                                    )}
+
+                                </option>
+
+
+                                <option value="Carte d'identification">
+
+                                    {t(
+                                        "lostDocument.otherTypes.identificationCard"
+                                    )}
+
+                                </option>
+
+
+                                <option value="Acte de naissance">
+
+                                    {t(
+                                        "lostDocument.otherTypes.birthCertificate"
+                                    )}
+
+                                </option>
+
+
+                                <option value="Acte de mariage">
+
+                                    {t(
+                                        "lostDocument.otherTypes.marriageCertificate"
+                                    )}
+
+                                </option>
+
+
+                                <option value="Carte d'assurance">
+
+                                    {t(
+                                        "lostDocument.otherTypes.insuranceCard"
+                                    )}
+
+                                </option>
+
+
+                                <option value="Carte d'ancien combattant">
+
+                                    {t(
+                                        "lostDocument.otherTypes.veteranCard"
+                                    )}
+
+                                </option>
+
+
+                                <option value="Autre document officiel">
+
+                                    {t(
+                                        "lostDocument.otherTypes.otherOfficialDocument"
+                                    )}
+
+                                </option>
+
+                            </select>
+
+
+                            {formData.other_document_type && (
+
+                                <button
+
+                                    type="button"
+
+                                    className="clear-field"
+
+                                    onClick={() =>
+                                        clearField(
+                                            "other_document_type"
+                                        )
+                                    }
+
+                                    aria-label={
+                                        t(
+                                            "lostDocument.clearOtherDocumentType"
+                                        )
+                                    }
+
+                                >
+
+                                    ×
+
+                                </button>
+
+                            )}
+
+                        </div>
+
+
+                        {/* =====================================
+                            PRÉCISER LE DOCUMENT
+                        ===================================== */}
+
+                        {formData.other_document_type ===
+                            "Autre document officiel" && (
+
+                            <div>
+
+                                <label>
+
+                                    {t(
+                                        "lostDocument.specifyOtherDocument"
+                                    )}
+
+                                </label>
+
+
+                                <div className="input-with-clear">
+
+                                    <input
+
+                                        type="text"
+
+                                        name="custom_document_type"
+
+                                        value={
+                                            formData.custom_document_type
+                                        }
+
+                                        onChange={handleChange}
+
+                                        placeholder={
+                                            t(
+                                                "lostDocument.specifyOtherDocumentPlaceholder"
+                                            )
+                                        }
+
+                                        required
+
+                                    />
+
+
+                                    {formData.custom_document_type && (
+
+                                        <button
+
+                                            type="button"
+
+                                            className="clear-field"
+
+                                            onClick={() =>
+                                                clearField(
+                                                    "custom_document_type"
+                                                )
+                                            }
+
+                                            aria-label={
+                                                t(
+                                                    "lostDocument.clearCustomDocumentType"
+                                                )
+                                            }
+
+                                        >
+
+                                            ×
+
+                                        </button>
+
+                                    )}
+
+                                </div>
+
+                            </div>
+
+                        )}
+
+                    </>
+
+                )}
+
+
+                {/* =====================================
+                    NUMÉRO DU DOCUMENT
                 ===================================== */}
 
                 <label>
 
-                    Numéro du document
+                    {t("lostDocument.documentNumber")}
 
                 </label>
 
@@ -298,7 +602,11 @@ function LostDocument() {
 
                         onChange={handleChange}
 
-                        placeholder="Numéro de la pièce"
+                        placeholder={
+                            t(
+                                "lostDocument.documentNumberPlaceholder"
+                            )
+                        }
 
                         required
 
@@ -317,7 +625,11 @@ function LostDocument() {
                                 clearField("document_number")
                             }
 
-                            aria-label="Effacer le numéro du document"
+                            aria-label={
+                                t(
+                                    "lostDocument.clearDocumentNumber"
+                                )
+                            }
 
                         >
 
@@ -338,7 +650,7 @@ function LostDocument() {
 
                     <FaMapMarkerAlt />
 
-                    Lieu de perte
+                    {t("lostDocument.lossPlace")}
 
                 </label>
 
@@ -355,7 +667,11 @@ function LostDocument() {
 
                         onChange={handleChange}
 
-                        placeholder="Lieu où le document a été perdu"
+                        placeholder={
+                            t(
+                                "lostDocument.lossPlacePlaceholder"
+                            )
+                        }
 
                         required
 
@@ -374,7 +690,11 @@ function LostDocument() {
                                 clearField("loss_place")
                             }
 
-                            aria-label="Effacer le lieu de perte"
+                            aria-label={
+                                t(
+                                    "lostDocument.clearLossPlace"
+                                )
+                            }
 
                         >
 
@@ -395,7 +715,7 @@ function LostDocument() {
 
                     <FaCalendarAlt />
 
-                    Date de perte
+                    {t("lostDocument.lossDate")}
 
                 </label>
 
@@ -429,7 +749,11 @@ function LostDocument() {
                                 clearField("loss_date")
                             }
 
-                            aria-label="Effacer la date de perte"
+                            aria-label={
+                                t(
+                                    "lostDocument.clearLossDate"
+                                )
+                            }
 
                         >
 
@@ -448,7 +772,7 @@ function LostDocument() {
 
                 <label>
 
-                    Description
+                    {t("lostDocument.descriptionLabel")}
 
                 </label>
 
@@ -463,7 +787,11 @@ function LostDocument() {
 
                         onChange={handleChange}
 
-                        placeholder="Informations complémentaires"
+                        placeholder={
+                            t(
+                                "lostDocument.descriptionPlaceholder"
+                            )
+                        }
 
                     />
 
@@ -480,7 +808,11 @@ function LostDocument() {
                                 clearField("description")
                             }
 
-                            aria-label="Effacer la description"
+                            aria-label={
+                                t(
+                                    "lostDocument.clearDescription"
+                                )
+                            }
 
                         >
 
@@ -494,14 +826,14 @@ function LostDocument() {
 
 
                 {/* =====================================
-                    BOUTON ENREGISTRER
+                    BOUTON
                 ===================================== */}
 
                 <button type="submit">
 
                     <FaSave />
 
-                    Déclarer la perte
+                    {t("lostDocument.submit")}
 
                 </button>
 

@@ -9,8 +9,14 @@ import api from "../services/api";
 
 import "../styles/validateRecovery.css";
 
+import { useTranslation } from "react-i18next";
+
 
 function ValidateRecovery() {
+
+
+    const { t } = useTranslation();
+
 
     const [code, setCode] = useState("");
 
@@ -45,15 +51,18 @@ function ValidateRecovery() {
         setSuccess(false);
 
 
-        const cleanCode = code.trim().toUpperCase();
+        const cleanCode =
+            code.trim().toUpperCase();
 
 
-        // Vérification du code
+        // =====================================
+        // VÉRIFICATION DU CODE
+        // =====================================
 
         if (!cleanCode) {
 
             setMessage(
-                "Veuillez renseigner le code de validation."
+                t("validateRecovery.emptyCode")
             );
 
             return;
@@ -88,7 +97,7 @@ function ValidateRecovery() {
 
                 response.data.message ||
 
-                "Remise confirmée avec succès"
+                t("validateRecovery.success")
 
             );
 
@@ -113,7 +122,7 @@ function ValidateRecovery() {
 
                 error.response?.data?.message ||
 
-                "Erreur lors de la validation de la remise."
+                t("validateRecovery.error")
 
             );
 
@@ -126,6 +135,10 @@ function ValidateRecovery() {
 
     };
 
+
+    // =====================================
+    // AFFICHAGE
+    // =====================================
 
     return (
 
@@ -146,15 +159,19 @@ function ValidateRecovery() {
 
 
                     <h1>
-                        Validation de remise
+
+                        {t(
+                            "validateRecovery.title"
+                        )}
+
                     </h1>
 
 
                     <p>
 
-                        Confirmez la remise du document
-                        retrouvé avec le code de validation
-                        fourni par KARTA.
+                        {t(
+                            "validateRecovery.description"
+                        )}
 
                     </p>
 
@@ -176,13 +193,15 @@ function ValidateRecovery() {
 
                         <FaKey />
 
-                        Code de validation
+                        {t(
+                            "validateRecovery.codeLabel"
+                        )}
 
                     </label>
 
 
                     {/* =====================================
-                        CHAMP AVEC CROIX
+                        CHAMP
                     ===================================== */}
 
                     <div className="validate-input-wrapper">
@@ -199,7 +218,9 @@ function ValidateRecovery() {
                                 )
                             }
 
-                            placeholder="Exemple : KR-192568"
+                            placeholder={t(
+                                "validateRecovery.placeholder"
+                            )}
 
                             maxLength="20"
 
@@ -218,7 +239,9 @@ function ValidateRecovery() {
 
                                 onClick={clearCode}
 
-                                aria-label="Effacer le code"
+                                aria-label={t(
+                                    "validateRecovery.clear"
+                                )}
 
                             >
 
@@ -232,7 +255,7 @@ function ValidateRecovery() {
 
 
                     {/* =====================================
-                        BOUTON VALIDATION
+                        BOUTON
                     ===================================== */}
 
                     <button
@@ -247,11 +270,16 @@ function ValidateRecovery() {
 
 
                         {
+
                             loading
 
-                                ? "Validation..."
+                                ? t(
+                                    "validateRecovery.validating"
+                                )
 
-                                : "Confirmer la remise"
+                                : t(
+                                    "validateRecovery.confirm"
+                                )
 
                         }
 
@@ -266,28 +294,23 @@ function ValidateRecovery() {
                     MESSAGE
                 ===================================== */}
 
-                {
-                    message &&
+                {message && (
 
                     <div
 
                         className={
                             success
-
                                 ? "validation-success"
-
                                 : "validation-error"
                         }
 
                     >
 
-
-                        {
-                            success &&
+                        {success && (
 
                             <FaCheckCircle />
 
-                        }
+                        )}
 
 
                         <span>
@@ -299,7 +322,7 @@ function ValidateRecovery() {
 
                     </div>
 
-                }
+                )}
 
 
             </div>
@@ -313,4 +336,3 @@ function ValidateRecovery() {
 
 
 export default ValidateRecovery;
-

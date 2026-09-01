@@ -1,66 +1,410 @@
+/* =========================================================
+   KARTA — STYLES GLOBAUX
+========================================================= */
+
+
+/* =========================================================
+   PALETTE KARTA
+========================================================= */
+
+:root {
+
+    /* Couleurs principales */
+    --karta-blue: #2563eb;
+    --karta-blue-dark: #1e3a8a;
+    --karta-blue-light: #3b82f6;
+
+    /* Violet */
+    --karta-violet: #7c3aed;
+    --karta-violet-light: #8b5cf6;
+    --karta-violet-dark: #5b21b6;
+
+    /* Fonds */
+    --karta-background: #f1f5ff;
+    --karta-background-light: #f8faff;
+    --karta-card: #ffffff;
+
+    /* Textes */
+    --karta-text: #111827;
+    --karta-text-secondary: #475569;
+    --karta-text-light: #64748b;
+
+    /* Bordures */
+    --karta-border: #dbe4ff;
+
+    /* Ombres */
+    --karta-shadow:
+        0 15px 40px rgba(30, 58, 138, 0.10);
+
+    --karta-shadow-hover:
+        0 20px 45px rgba(37, 99, 235, 0.18);
+
+    /* Dégradé principal */
+    --karta-gradient:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    /* Dégradé léger */
+    --karta-gradient-light:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #f5f3ff
+        );
+        
+    --karta-bg: linear-gradient(
+        135deg,
+        #eef4ff 0%,
+        #f5f0ff 50%,
+        #edf2ff 100%
+    );
+}
+
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
 * {
 
-    margin:0;
+    margin: 0;
 
-    padding:0;
+    padding: 0;
 
-    box-sizing:border-box;
+    box-sizing: border-box;
 
 }
 
+
+/* =========================================================
+   HTML / BODY
+========================================================= */
+
+html {
+
+    width: 100%;
+
+    min-height: 100%;
+
+}
 
 
 body {
 
-    font-family:Arial, sans-serif;
+    width: 100%;
 
-    background:#f5f7fb;
-
-    color:#333;
-
-}
-
-
-
-a {
-
-    text-decoration:none;
-
-    color:inherit;
-
-}
-* {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-
-body {
+    min-height: 100vh;
 
     font-family: Arial, sans-serif;
 
-    background:#f8fafc;
+    background:
+        linear-gradient(
+               135deg,
+            #eef4ff 0%,
+            #f5f0ff 50%,
+            #edf2ff 100%
+        );
 
-    overflow-x:hidden;
+    color: var(--karta-text);
+
+    overflow-x: hidden;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
 
 }
 
+/* =========================================================
+   LIENS
+========================================================= */
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+
+/* =========================================================
+   IMAGES
+========================================================= */
 
 img {
 
-    max-width:100%;
+    max-width: 100%;
 
-    height:auto;
+    height: auto;
 
 }
 
+
+/* =========================================================
+   FORMULAIRES
+========================================================= */
 
 button,
 input,
 textarea,
 select {
 
-    font-family:inherit;
+    font-family: inherit;
 
+}
+
+
+/* =========================================================
+   FOCUS GLOBAL
+========================================================= */
+
+input:focus,
+textarea:focus,
+select:focus {
+
+    outline: none;
+
+}
+
+
+/* =========================================================
+   BOUTONS
+========================================================= */
+
+button {
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE GLOBAL
+========================================================= */
+
+body,
+#root {
+
+    width: 100%;
+
+    max-width: 100%;
+
+}
+
+
+/* =========================================================
+   DARK MODE GLOBAL
+========================================================= */
+
+body.dark-mode {
+
+    background:
+        linear-gradient(
+            135deg,
+            #080b14 0%,
+            #0f172a 50%,
+            #111827 100%
+        );
+
+    color: #f5f5f5;
+
+}
+
+
+/* =========================================================
+   VARIABLES DARK MODE
+========================================================= */
+
+body.dark-mode {
+
+    --karta-background: #0f1117;
+
+    --karta-background-light: #111827;
+
+    --karta-card: #1f2937;
+
+    --karta-text: #f9fafb;
+
+    --karta-text-secondary: #d1d5db;
+
+    --karta-text-light: #9ca3af;
+
+    --karta-border: #374151;
+
+    --karta-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35);
+
+    --karta-shadow-hover:
+        0 20px 45px rgba(0, 0, 0, 0.45);
+
+}
+
+
+/* =========================================================
+   ELEMENTS COURANTS EN MODE SOMBRE
+========================================================= */
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+
+    background: #111827;
+
+    color: #f5f5f5;
+
+    border-color: #374151;
+
+}
+
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+
+    color: #9ca3af;
+
+}
+
+
+/* =========================================================
+   TEXTE DARK MODE
+========================================================= */
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+
+    color: #f9fafb;
+
+}
+
+
+body.dark-mode p {
+
+    color: #d1d5db;
+
+}
+
+
+/* =========================================================
+   SELECTION
+========================================================= */
+
+::selection {
+
+    background: #7c3aed;
+
+    color: white;
+
+}
+
+
+/* =========================================================
+   BARRE DE SCROLL
+========================================================= */
+
+::-webkit-scrollbar {
+
+    width: 9px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+    background: #e5e7eb;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background:
+        linear-gradient(
+            180deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    border-radius: 20px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+    background:
+        linear-gradient(
+            180deg,
+            #1e3a8a,
+            #5b21b6
+        );
+
+}
+
+
+body.dark-mode ::-webkit-scrollbar-track {
+
+    background: #111827;
+
+}
+
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+
+    background:
+        linear-gradient(
+            180deg,
+            #3b82f6,
+            #8b5cf6
+        );
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITE
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+
+        animation-duration: 0.01ms !important;
+
+    }
+
+}
+/* =========================================================
+   FOND PRINCIPAL KARTA — MODE CLAIR
+   Ne modifie pas les cartes et formulaires
+========================================================= */
+
+body:not(.dark-mode) {
+    background:
+        linear-gradient(
+            135deg,
+            #eee7ff 0%,
+            #e8eaff 45%,
+            #e4efff 75%,
+            #f0e8ff 100%
+        );
+}
+
+/* Rend le conteneur racine transparent */
+body:not(.dark-mode) #root {
+    background: transparent;
 }

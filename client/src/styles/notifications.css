@@ -1,14 +1,23 @@
+/* =====================================
+   KARTA - PAGE NOTIFICATIONS
+   Responsive + Dark Mode
+===================================== */
+
 * {
     box-sizing: border-box;
 }
 
+
 /* =====================================
-   PAGE NOTIFICATIONS KARTA
+   PAGE
 ===================================== */
 
 .notifications-page {
 
-    min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
+
+    min-height: calc(100vh - 75px);
 
     padding: 30px;
 
@@ -19,6 +28,8 @@
             #eef2ff
         );
 
+    overflow-x: hidden;
+
 }
 
 
@@ -27,6 +38,9 @@
 ===================================== */
 
 .notifications-header {
+
+    width: 100%;
+    max-width: 100%;
 
     background: white;
 
@@ -56,6 +70,8 @@
 
     font-size: 32px;
 
+    line-height: 1.2;
+
 }
 
 
@@ -65,12 +81,14 @@
 
     font-size: 36px;
 
+    flex-shrink: 0;
+
 }
 
 
 .notifications-header p {
 
-    margin-top: 10px;
+    margin: 10px 0 0;
 
     color: #64748b;
 
@@ -85,12 +103,17 @@
 
 .notifications-list {
 
+    width: 100%;
+
     display: grid;
 
     grid-template-columns:
         repeat(
             auto-fit,
-            minmax(300px, 1fr)
+            minmax(
+                min(300px, 100%),
+                1fr
+            )
         );
 
     gap: 25px;
@@ -99,10 +122,13 @@
 
 
 /* =====================================
-   CARTE NOTIFICATION
+   CARTE
 ===================================== */
 
 .notification-card {
+
+    width: 100%;
+    min-width: 0;
 
     background: white;
 
@@ -115,7 +141,9 @@
 
     border-left: 5px solid #cbd5e1;
 
-    transition: .3s;
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
 
 }
 
@@ -131,12 +159,12 @@
 
 
 /* =====================================
-   NOTIFICATION NON LUE
+   NON LUE
 ===================================== */
 
 .notification-card.unread {
 
-    border-left: 5px solid #7c3aed;
+    border-left-color: #7c3aed;
 
     background:
         linear-gradient(
@@ -163,15 +191,17 @@
 
     display: flex;
 
-    align-items: center;
+    align-items: flex-start;
 
     gap: 10px;
 
     color: #475569;
 
-    margin-top: 0;
+    margin: 0 0 15px;
 
-    margin-bottom: 15px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
 
 }
 
@@ -179,6 +209,8 @@
 .notification-card h3 svg {
 
     color: #22c55e;
+
+    flex-shrink: 0;
 
 }
 
@@ -193,7 +225,9 @@
 
     line-height: 1.7;
 
-    margin-bottom: 15px;
+    margin: 0 0 15px;
+
+    overflow-wrap: anywhere;
 
 }
 
@@ -210,6 +244,8 @@
 
     margin-bottom: 20px;
 
+    overflow-wrap: anywhere;
+
 }
 
 
@@ -218,6 +254,10 @@
 ===================================== */
 
 .notification-card button {
+
+    width: auto;
+
+    max-width: 100%;
 
     border: none;
 
@@ -238,7 +278,9 @@
 
     cursor: pointer;
 
-    transition: .3s;
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
 
 }
 
@@ -248,8 +290,7 @@
     transform: translateY(-2px);
 
     box-shadow:
-        0 8px 20px
-        rgba(37,99,235,.25);
+        0 8px 20px rgba(37,99,235,.25);
 
 }
 
@@ -259,6 +300,8 @@
 ===================================== */
 
 .no-notifications {
+
+    width: 100%;
 
     background: white;
 
@@ -277,10 +320,10 @@
 
 
 /* =====================================
-   RESPONSIVE TABLETTE
+   TABLETTE
 ===================================== */
 
-@media(max-width:900px) {
+@media (max-width: 900px) {
 
     .notifications-page {
 
@@ -298,12 +341,14 @@
 
 
 /* =====================================
-   RESPONSIVE MOBILE
+   MOBILE
 ===================================== */
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
 
     .notifications-page {
+
+        min-height: calc(100vh - 65px);
 
         padding: 15px;
 
@@ -316,12 +361,16 @@
 
         border-radius: 18px;
 
+        margin-bottom: 20px;
+
     }
 
 
     .notifications-header h1 {
 
         font-size: 24px;
+
+        gap: 10px;
 
     }
 
@@ -336,6 +385,13 @@
     .notifications-header p {
 
         font-size: 14px;
+
+    }
+
+
+    .notifications-list {
+
+        gap: 15px;
 
     }
 
@@ -363,6 +419,13 @@
     }
 
 
+    .notification-card small {
+
+        font-size: 12px;
+
+    }
+
+
     .notification-card button {
 
         width: 100%;
@@ -371,14 +434,21 @@
 
     }
 
+
+    .no-notifications {
+
+        padding: 22px;
+
+    }
+
 }
 
 
 /* =====================================
-   TRÈS PETITS ÉCRANS
+   PETIT TELEPHONE
 ===================================== */
 
-@media(max-width:380px) {
+@media (max-width: 380px) {
 
     .notifications-page {
 
@@ -391,6 +461,8 @@
 
         padding: 18px;
 
+        border-radius: 15px;
+
     }
 
 
@@ -401,9 +473,355 @@
     }
 
 
+    .notifications-header h1 svg {
+
+        font-size: 24px;
+
+    }
+
+
+    .notifications-header p {
+
+        font-size: 13px;
+
+    }
+
+
     .notification-card {
 
         padding: 17px;
+
+        border-radius: 15px;
+
+    }
+
+
+    .notification-card h3 {
+
+        font-size: 15px;
+
+    }
+
+
+    .notification-card p {
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+/* =====================================
+   TRES PETIT TELEPHONE
+===================================== */
+
+@media (max-width: 320px) {
+
+    .notifications-page {
+
+        padding: 8px;
+
+    }
+
+
+    .notifications-header {
+
+        padding: 15px;
+
+    }
+
+
+    .notification-card {
+
+        padding: 14px;
+
+    }
+
+
+    .notification-card button {
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+body.dark-mode .notifications-page {
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f1117,
+            #111827
+        );
+
+}
+
+
+body.dark-mode .notifications-header {
+
+    background: #1f2937;
+
+    color: #f5f5f5;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.30);
+
+}
+
+
+body.dark-mode .notifications-header h1 {
+
+    color: #93c5fd;
+
+}
+
+
+body.dark-mode .notifications-header h1 svg {
+
+    color: #a78bfa;
+
+}
+
+
+body.dark-mode .notifications-header p {
+
+    color: #cbd5e1;
+
+}
+
+
+body.dark-mode .notification-card {
+
+    background: #1f2937;
+
+    color: #f5f5f5;
+
+    border-left-color: #475569;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.30);
+
+}
+
+
+body.dark-mode .notification-card.unread {
+
+    background:
+        linear-gradient(
+            135deg,
+            #1f2937,
+            #252044
+        );
+
+    border-left-color: #a78bfa;
+
+}
+
+
+body.dark-mode .notification-card.unread h3 {
+
+    color: #93c5fd;
+
+}
+
+
+body.dark-mode .notification-card h3 {
+
+    color: #cbd5e1;
+
+}
+
+
+body.dark-mode .notification-card h3 svg {
+
+    color: #4ade80;
+
+}
+
+
+body.dark-mode .notification-card p {
+
+    color: #e5e7eb;
+
+}
+
+
+body.dark-mode .notification-card small {
+
+    color: #9ca3af;
+
+}
+
+
+body.dark-mode .no-notifications {
+
+    background: #1f2937;
+
+    color: #cbd5e1;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.30);
+
+}
+
+
+/* =====================================
+   ACCESSIBILITE
+===================================== */
+
+@media (hover: none) {
+
+    .notification-card:hover {
+
+        transform: none;
+
+    }
+
+    .notification-card button:hover {
+
+        transform: none;
+
+    }
+
+}
+/* =====================================
+   COMPTEUR NOTIFICATIONS
+===================================== */
+
+.notification-counter {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+    width: fit-content;
+
+    padding: 10px 16px;
+
+    border-radius: 12px;
+
+    background: #eef2ff;
+
+    color: #3730a3;
+
+}
+
+
+.notification-counter strong {
+
+    font-size: 22px;
+
+}
+
+
+.notification-counter span {
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================
+   BADGE NOUVELLE
+===================================== */
+
+.notification-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 4px 9px;
+
+    border-radius: 20px;
+
+    background: #ede9fe;
+
+    color: #6d28d9;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+/* =====================================
+   NOTIFICATION DEJA LUE
+===================================== */
+
+.notification-read-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #16a34a;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+body.dark-mode .notification-counter {
+
+    background: #312e81;
+
+    color: #ddd6fe;
+
+}
+
+
+body.dark-mode .notification-badge {
+
+    background: #4c1d95;
+
+    color: #ddd6fe;
+
+}
+
+
+body.dark-mode .notification-read-label {
+
+    color: #86efac;
+
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .notification-counter {
+
+        width: 100%;
+
+        justify-content: center;
 
     }
 

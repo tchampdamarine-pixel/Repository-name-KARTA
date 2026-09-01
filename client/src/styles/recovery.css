@@ -2,7 +2,6 @@
    RECUPERATION KARTA
 ========================== */
 
-
 .recovery-container {
 
     min-height:100vh;
@@ -16,21 +15,19 @@
     align-items:flex-start;
 
     background:
-
-    linear-gradient(
-        135deg,
-        #f8fafc,
-        #eef2ff
-    );
+        linear-gradient(
+            135deg,
+            #eef4ff 0%,
+            #f8f5ff 50%,
+            #eef2ff 100%
+        );
 
 }
-
 
 
 /* ==========================
    CARTE PRINCIPALE
 ========================== */
-
 
 .recovery-card {
 
@@ -38,28 +35,34 @@
 
     max-width:750px;
 
-    background:white;
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #f7f5ff
+        );
 
     padding:40px;
 
     border-radius:30px;
 
-    box-shadow:
+    border:1px solid #e0e7ff;
 
-    0 20px 50px rgba(0,0,0,.12);
+    box-shadow:
+        0 20px 50px rgba(37,99,235,.10);
 
     animation:fadeIn .5s ease;
 
 }
 
 
-
-
+/* ==========================
+   ANIMATION
+========================== */
 
 @keyframes fadeIn {
 
-
-    from{
+    from {
 
         opacity:0;
 
@@ -67,8 +70,7 @@
 
     }
 
-
-    to{
+    to {
 
         opacity:1;
 
@@ -79,450 +81,752 @@
 }
 
 
-
-
-
-
-
 /* ==========================
    TITRE
 ========================== */
 
-
 .recovery-title {
-
 
     display:flex;
 
-
     align-items:center;
-
 
     gap:15px;
 
-
     color:#1e3a8a;
-
 
     font-size:30px;
 
-
     font-weight:800;
-
 
     margin-bottom:15px;
 
-
 }
-
-
 
 
 .recovery-title svg {
 
-
     color:#7c3aed;
-
 
     font-size:45px;
 
-
 }
-
-
-
 
 
 /* ==========================
    DESCRIPTION
 ========================== */
 
-
 .recovery-description {
-
 
     color:#64748b;
 
-
     font-size:16px;
-
 
     line-height:1.6;
 
-
     margin-bottom:30px;
 
-
 }
-
-
-
-
-
 
 
 /* ==========================
    FORMULAIRE
 ========================== */
 
-
 .recovery-form {
-
 
     display:flex;
 
-
     flex-direction:column;
-
 
     gap:15px;
 
-
 }
-
-
 
 
 .recovery-form label {
 
-
     color:#1e293b;
-
 
     font-weight:700;
 
-
 }
-
-
-
-
 
 
 .recovery-form input,
-
-
 .recovery-form select {
-
 
     width:100%;
 
-
     padding:15px;
-
 
     border-radius:14px;
 
-
     border:1px solid #cbd5e1;
 
+    background:#ffffff;
+
+    color:#1e293b;
 
     font-size:15px;
 
-
     outline:none;
-
 
     transition:.3s;
 
-
 }
-
-
-
 
 
 .recovery-form input:focus,
-
-
 .recovery-form select:focus {
-
 
     border-color:#7c3aed;
 
-
     box-shadow:
-
-
-    0 0 0 4px rgba(124,58,237,.15);
-
+        0 0 0 4px rgba(124,58,237,.15);
 
 }
-
-
-
-
-
-
 
 
 /* ==========================
    BOUTON
 ========================== */
 
-
 .recovery-btn {
-
 
     margin-top:25px;
 
-
     padding:16px;
-
 
     border:none;
 
-
     border-radius:15px;
 
-
     background:
-
-
-    linear-gradient(
-
-        135deg,
-
-        #2563eb,
-
-        #7c3aed
-
-    );
-
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
 
     color:white;
 
-
     font-size:17px;
-
 
     font-weight:bold;
 
-
     cursor:pointer;
-
 
     transition:.3s;
 
+    box-shadow:
+        0 8px 20px rgba(37,99,235,.20);
 
 }
-
-
 
 
 .recovery-btn:hover {
 
-
     transform:translateY(-3px);
 
-
     box-shadow:
-
-
-    0 10px 25px rgba(37,99,235,.3);
-
+        0 12px 28px rgba(124,58,237,.30);
 
 }
-
-
-
-
-
-
 
 
 /* ==========================
    MESSAGE
 ========================== */
 
-
 .recovery-message {
-
 
     margin-top:25px;
 
-
     padding:18px;
-
 
     border-radius:15px;
 
-
-    background:#eff6ff;
-
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #f5f3ff
+        );
 
     color:#1e40af;
 
-
     font-weight:bold;
 
-
     border-left:
-
-
-    5px solid #2563eb;
-
+        5px solid #2563eb;
 
 }
-
-
-
-
-
 
 
 /* ==========================
    CODE VALIDATION
 ========================== */
 
-
 .validation-code {
-
 
     margin-top:25px;
 
-
     padding:25px;
-
 
     text-align:center;
 
-
     border-radius:20px;
 
-
     background:
-
-
-    linear-gradient(
-
-        135deg,
-
-        #dcfce7,
-
-        #bbf7d0
-
-    );
-
+        linear-gradient(
+            135deg,
+            #dcfce7,
+            #bbf7d0
+        );
 
     color:#166534;
 
-
     font-size:32px;
-
 
     font-weight:900;
 
-
     letter-spacing:8px;
 
-
     box-shadow:
-
-
-    0 10px 20px rgba(22,101,52,.15);
-
+        0 10px 25px rgba(22,101,52,.15);
 
 }
 
 
+/* ==========================
+   CARTES DES DEMANDES
+========================== */
+
+.recovery-request-card {
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #f8f7ff
+        );
+
+    border:1px solid #e0e7ff;
+
+    color:#1e293b;
+
+    box-shadow:
+        0 10px 25px rgba(37,99,235,.08);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    transition:.3s;
+
+}
 
 
+.recovery-request-card:hover {
 
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 15px 30px rgba(124,58,237,.12);
+
+}
+
+
+.recovery-request-card h2 {
+
+    color:#1e3a8a;
+
+}
+
+
+.recovery-request-card p {
+
+    color:#475569;
+
+    line-height:1.6;
+
+}
+
+
+.recovery-request-card strong {
+
+    color:#1e293b;
+
+}
+
+
+/* ==========================
+   STATUTS
+========================== */
+
+.status-pending {
+
+    background:#fef3c7;
+
+    color:#92400e;
+
+}
+
+
+.status-accepted {
+
+    background:#dcfce7;
+
+    color:#166534;
+
+}
+
+
+.status-refused {
+
+    background:#fee2e2;
+
+    color:#991b1b;
+
+}
+
+
+/* ==========================
+   MESSAGES DE STATUT
+========================== */
+
+.recovery-info-message {
+
+    background:#eff6ff;
+
+    color:#1e40af;
+
+    border-left:4px solid #2563eb;
+
+}
+
+
+.recovery-success-message {
+
+    background:#dcfce7;
+
+    color:#166534;
+
+    border-left:4px solid #22c55e;
+
+}
+
+
+.recovery-error-message {
+
+    background:#fee2e2;
+
+    color:#991b1b;
+
+    border-left:4px solid #ef4444;
+
+}
+
+
+/* ==========================
+   ICÔNES
+========================== */
+
+.recovery-request-info svg {
+
+    color:#7c3aed;
+
+}
+
+
+/* ==========================
+   DARK MODE
+========================== */
+
+body.dark-mode .recovery-container {
+
+    background:
+        linear-gradient(
+            135deg,
+            #080b12,
+            #0f172a,
+            #111827
+        );
+
+}
+
+
+/* CARTE PRINCIPALE */
+
+body.dark-mode .recovery-card {
+
+    background:
+        linear-gradient(
+            145deg,
+            #172033,
+            #1e1b4b
+        );
+
+    color:#f5f5f5;
+
+    border:1px solid #312e81;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.45);
+
+}
+
+
+/* TITRE */
+
+body.dark-mode .recovery-title {
+
+    color:#bfdbfe;
+
+}
+
+
+body.dark-mode .recovery-title svg {
+
+    color:#c4b5fd;
+
+}
+
+
+/* DESCRIPTION */
+
+body.dark-mode .recovery-description {
+
+    color:#cbd5e1;
+
+}
+
+
+/* LABELS */
+
+body.dark-mode .recovery-form label {
+
+    color:#e5e7eb;
+
+}
+
+
+/* INPUTS */
+
+body.dark-mode .recovery-form input,
+body.dark-mode .recovery-form select {
+
+    background:#0f172a;
+
+    color:#f5f5f5;
+
+    border-color:#374151;
+
+}
+
+
+body.dark-mode .recovery-form input::placeholder {
+
+    color:#9ca3af;
+
+}
+
+
+body.dark-mode .recovery-form input:focus,
+body.dark-mode .recovery-form select:focus {
+
+    border-color:#818cf8;
+
+    box-shadow:
+        0 0 0 4px rgba(129,140,248,.20);
+
+}
+
+
+body.dark-mode .recovery-form select option {
+
+    background:#0f172a;
+
+    color:#f5f5f5;
+
+}
+
+
+/* BOUTON */
+
+body.dark-mode .recovery-btn {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    color:white;
+
+}
+
+
+/* MESSAGE */
+
+body.dark-mode .recovery-message {
+
+    background:
+        linear-gradient(
+            135deg,
+            #172554,
+            #1e1b4b
+        );
+
+    color:#bfdbfe;
+
+    border-left-color:#60a5fa;
+
+}
+
+
+/* CODE */
+
+body.dark-mode .validation-code {
+
+    background:
+        linear-gradient(
+            135deg,
+            #14532d,
+            #166534
+        );
+
+    color:#bbf7d0;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.35);
+
+}
+
+
+/* CARTES DES DEMANDES */
+
+body.dark-mode .recovery-request-card {
+
+    background:
+        linear-gradient(
+            145deg,
+            #111827,
+            #17153b
+        );
+
+    color:#f5f5f5;
+
+    border-color:#3730a3;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.35);
+
+}
+
+
+body.dark-mode .recovery-request-card:hover {
+
+    box-shadow:
+        0 15px 30px rgba(124,58,237,.18);
+
+}
+
+
+body.dark-mode .recovery-request-card h2 {
+
+    color:#bfdbfe;
+
+}
+
+
+body.dark-mode .recovery-request-card p {
+
+    color:#d1d5db;
+
+}
+
+
+body.dark-mode .recovery-request-card strong {
+
+    color:#f3f4f6;
+
+}
+
+
+/* STATUTS */
+
+body.dark-mode .status-pending {
+
+    background:#422006;
+
+    color:#fbbf24;
+
+}
+
+
+body.dark-mode .status-accepted {
+
+    background:#14532d;
+
+    color:#86efac;
+
+}
+
+
+body.dark-mode .status-refused {
+
+    background:#450a0a;
+
+    color:#fca5a5;
+
+}
+
+
+/* MESSAGES */
+
+body.dark-mode .recovery-info-message {
+
+    background:#172554;
+
+    color:#bfdbfe;
+
+    border-left-color:#60a5fa;
+
+}
+
+
+body.dark-mode .recovery-success-message {
+
+    background:#14532d;
+
+    color:#bbf7d0;
+
+    border-left-color:#22c55e;
+
+}
+
+
+body.dark-mode .recovery-error-message {
+
+    background:#450a0a;
+
+    color:#fecaca;
+
+    border-left-color:#ef4444;
+
+}
+
+
+/* ICÔNES */
+
+body.dark-mode .recovery-request-info svg {
+
+    color:#a78bfa;
+
+}
 
 
 /* ==========================
    TABLETTE
 ========================== */
 
-
 @media(max-width:900px){
-
 
     .recovery-container{
 
-
         padding:25px;
-
 
     }
 
-
 }
-
-
-
-
-
 
 
 /* ==========================
    MOBILE
 ========================== */
 
-
 @media(max-width:600px){
-
 
     .recovery-container{
 
-
         padding:15px;
 
-
     }
-
-
 
 
     .recovery-card{
 
-
         padding:25px;
-
 
         border-radius:20px;
 
-
     }
-
-
 
 
     .recovery-title{
 
-
         font-size:22px;
 
-
     }
-
-
-
 
 
     .recovery-title svg{
 
-
         font-size:30px;
 
-
     }
-
-
 
 
     .validation-code{
 
-
         font-size:22px;
 
-
         letter-spacing:4px;
-
 
     }
 
 
+    .recovery-request-card{
+
+        padding:20px;
+
+    }
 
 }
+
+
+/* ==========================
+   MOBILE DARK MODE
+========================== */
+
+@media(max-width:600px){
+
+    body.dark-mode .recovery-card {
+
+        background:
+            linear-gradient(
+                145deg,
+                #172033,
+                #1e1b4b
+            );
+
+    }
+
+
+    body.dark-mode .recovery-request-card {
+
+        background:
+            linear-gradient(
+                145deg,
+                #111827,
+                #17153b
+            );
+
+    }
+
+}
+

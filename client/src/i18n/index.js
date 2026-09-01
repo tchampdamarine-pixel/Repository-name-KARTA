@@ -23,6 +23,8 @@ i18n
 
         fallbackLng: "fr",
 
+        supportedLngs: ["fr", "en"],
+
         interpolation: {
             escapeValue: false
         }

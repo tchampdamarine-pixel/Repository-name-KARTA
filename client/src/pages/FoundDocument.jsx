@@ -10,18 +10,28 @@ import { createFoundDocument } from "../services/foundDocumentService";
 
 import "../styles/document.css";
 
+import { useTranslation } from "react-i18next";
+
 
 function FoundDocument() {
+
+    const { t } = useTranslation();
+
 
     const [formData, setFormData] = useState({
 
         document_type: "",
         document_number: "",
         place_found: "",
-        date_found: ""
+        date_found: "",
+        other_document_type: ""
 
     });
 
+
+    // =====================================
+    // MODIFIER UN CHAMP
+    // =====================================
 
     const handleChange = (e) => {
 
@@ -64,11 +74,31 @@ function FoundDocument() {
 
         try {
 
-            await createFoundDocument(formData);
+            /*
+             * Si l'utilisateur choisit "Autre",
+             * on utilise le document officiel sélectionné.
+             *
+             * Si "Autre document officiel" est choisi,
+             * on utilise le nom personnalisé.
+             */
+
+            const dataToSend = {
+
+                ...formData,
+
+                document_type:
+                    formData.document_type === "Autre"
+                        ? formData.other_document_type
+                        : formData.document_type
+
+            };
+
+
+            await createFoundDocument(dataToSend);
 
 
             alert(
-                "Document retrouvé enregistré avec succès."
+                t("foundDocument.success")
             );
 
 
@@ -77,7 +107,8 @@ function FoundDocument() {
                 document_type: "",
                 document_number: "",
                 place_found: "",
-                date_found: ""
+                date_found: "",
+                other_document_type: ""
 
             });
 
@@ -91,7 +122,7 @@ function FoundDocument() {
 
                 error.response?.data?.message ||
 
-                "Erreur lors de l'enregistrement."
+                t("foundDocument.error")
 
             );
 
@@ -105,6 +136,10 @@ function FoundDocument() {
         <div className="document-page">
 
 
+            {/* =====================================
+                EN-TÊTE
+            ===================================== */}
+
             <div className="document-header">
 
                 <FaBoxOpen />
@@ -112,13 +147,15 @@ function FoundDocument() {
                 <div>
 
                     <h1>
-                        Déclarer une pièce retrouvée
+
+                        {t("foundDocument.title")}
+
                     </h1>
+
 
                     <p>
 
-                        Signalez un document retrouvé afin
-                        d'aider son propriétaire à le récupérer.
+                        {t("foundDocument.description")}
 
                     </p>
 
@@ -127,83 +164,425 @@ function FoundDocument() {
             </div>
 
 
+            {/* =====================================
+                FORMULAIRE
+            ===================================== */}
+
             <form
+
                 className="document-form"
+
                 onSubmit={handleSubmit}
+
             >
 
 
-                {/* TYPE DE DOCUMENT */}
+                {/* =====================================
+                    TYPE DE DOCUMENT
+                ===================================== */}
 
                 <label>
-                    Type de document
+
+                    {t("foundDocument.documentType")}
+
                 </label>
 
 
-                <select
-                    name="document_type"
-                    value={formData.document_type}
-                    onChange={handleChange}
+                <div className="input-with-clear">
+
+                    <select
+
+                        name="document_type"
+
+                        value={formData.document_type}
+
+                        onChange={handleChange}
+
+                        required
+
+                    >
+
+                        <option value="">
+
+                            {t("foundDocument.chooseType")}
+
+                        </option>
+
+
+                        <option value="Carte Nationale d'Identité">
+
+                            {t("foundDocument.types.cni")}
+
+                        </option>
+
+
+                        <option value="Passeport">
+
+                            {t("foundDocument.types.passport")}
+
+                        </option>
+
+
+                        <option value="Permis de conduire">
+
+                            {t("foundDocument.types.driverLicense")}
+
+                        </option>
+
+
+                        <option value="Carte d'étudiant">
+
+                            {t("foundDocument.types.studentCard")}
+
+                        </option>
+
+
+                        <option value="Autre">
+
+                            {t("foundDocument.types.other")}
+
+                        </option>
+
+                    </select>
+
+
+                    {formData.document_type && (
+
+                        <button
+
+                            type="button"
+
+                            className="clear-field"
+
+                            onClick={() =>
+                                clearField("document_type")
+                            }
+
+                            aria-label={
+                                t("foundDocument.clearDocumentType")
+                            }
+
+                        >
+
+                            ×
+
+                        </button>
+
+                    )}
+
+                </div>
+
+
+               {/* =====================================
+              AUTRES PIÈCES OFFICIELLES
+            ===================================== */}
+
+{formData.document_type === "Autre" && (
+
+
+<>
+
+    <label>
+
+        {t("foundDocument.otherDocumentType")}
+
+    </label>
+
+
+    <div className="input-with-clear">
+
+        <select
+
+            name="other_document_type"
+
+            value={formData.other_document_type}
+
+            onChange={handleChange}
+
+            required
+
+        >
+
+            <option value="">
+
+                {t("foundDocument.chooseOtherDocument")}
+
+            </option>
+
+
+            <option value="Carte de séjour">
+
+                {t("otherTypes.residenceCard")}
+
+            </option>
+
+
+            <option value="Carte professionnelle">
+
+                {t("otherTypes.professionalCard")}
+
+            </option>
+
+
+            <option value="Carte d'électeur">
+
+                {t("otherTypes.voterCard")}
+
+            </option>
+
+
+            <option value="Carte d'identification">
+
+                {t("otherTypes.identificationCard")}
+
+            </option>
+
+
+            <option value="Acte de naissance">
+
+                {t("otherTypes.birthCertificate")}
+
+            </option>
+
+
+            <option value="Acte de mariage">
+
+                {t("otherTypes.marriageCertificate")}
+
+            </option>
+
+
+            <option value="Carte d'assurance">
+
+                {t("otherTypes.insuranceCard")}
+
+            </option>
+
+
+            <option value="Carte d'ancien combattant">
+
+                {t("otherTypes.veteranCard")}
+
+            </option>
+
+
+            <option value="Autre document officiel">
+
+                {t("otherTypes.otherOfficialDocument")}
+
+            </option>
+
+        </select>
+
+
+        {formData.other_document_type && (
+
+            <button
+
+                type="button"
+
+                className="clear-field"
+
+                onClick={() =>
+                    clearField("other_document_type")
+                }
+
+                aria-label={
+                    t("foundDocument.clearOtherDocumentType")
+                }
+
+            >
+
+                ×
+
+            </button>
+
+        )}
+
+    </div>
+
+
+    {/* =====================================
+        PRÉCISER AUTRE DOCUMENT OFFICIEL
+    ===================================== */}
+
+    {formData.other_document_type ===
+        "Autre document officiel" && (
+
+        <div>
+
+            <label>
+
+                {t(
+                    "foundDocument.specifyOtherDocument"
+                )}
+
+            </label>
+
+
+            <div className="input-with-clear">
+
+                <input
+
+                    type="text"
+
+                    name="other_document_type"
+
+                    value=""
+
+                    onChange={(e) => {
+
+                        setFormData({
+
+                            ...formData,
+
+                            other_document_type:
+                                e.target.value
+
+                        });
+
+                    }}
+
+                    placeholder={
+                        t(
+                            "foundDocument.specifyOtherDocumentPlaceholder"
+                        )
+                    }
+
                     required
-                >
 
-                    <option value="">
-                        Choisir un type
-                    </option>
+                />
 
-                    <option value="Carte Nationale d'Identité">
-                        Carte Nationale d'Identité
-                    </option>
+            </div>
 
-                    <option value="Passeport">
-                        Passeport
-                    </option>
+        </div>
 
-                    <option value="Permis de conduire">
-                        Permis de conduire
-                    </option>
+    )}
 
-                    <option value="Carte d'étudiant">
-                        Carte d'étudiant
-                    </option>
-
-                    <option value="Autre">
-                        Autre
-                    </option>
-
-                </select>
+</>
 
 
-                {/* NUMÉRO */}
+)}
+
+                        {/* =====================================
+                            PRÉCISER AUTRE DOCUMENT OFFICIEL
+                        ===================================== */}
+
+                        {formData.other_document_type ===
+                            "Autre document officiel" && (
+
+                            <div>
+
+                                <label>
+
+                                    {t(
+                                        "foundDocument.specifyOtherDocument"
+                                    )}
+
+                                </label>
+
+
+                                <div className="input-with-clear">
+
+                                    <input
+
+                                        type="text"
+
+                                        name="other_document_type"
+
+                                        value={
+                                            formData.other_document_type ===
+                                            "Autre document officiel"
+                                                ? ""
+                                                : formData.other_document_type
+                                        }
+
+                                        onChange={(e) => {
+
+                                            setFormData({
+
+                                                ...formData,
+
+                                                other_document_type:
+                                                    e.target.value
+
+                                            });
+
+                                        }}
+
+                                        placeholder={
+                                            t(
+                                                "foundDocument.specifyOtherDocumentPlaceholder"
+                                            )
+                                        }
+
+                                        required
+
+                                    />
+
+                                </div>
+
+                            </div>
+
+                        )}
+
+                
+
+
+                {/* =====================================
+                    NUMÉRO
+                ===================================== */}
 
                 <label>
-                    Numéro du document
+
+                    {t("foundDocument.documentNumber")}
+
                 </label>
 
 
                 <div className="input-with-clear">
 
                     <input
+
                         type="text"
+
                         name="document_number"
+
                         value={formData.document_number}
+
                         onChange={handleChange}
-                        placeholder="Ex : ID123456"
+
+                        placeholder={
+                            t(
+                                "foundDocument.documentNumberPlaceholder"
+                            )
+                        }
+
                         required
+
                     />
 
 
                     {formData.document_number && (
 
                         <button
+
                             type="button"
+
                             className="clear-field"
+
                             onClick={() =>
                                 clearField("document_number")
                             }
-                            aria-label="Effacer le numéro du document"
+
+                            aria-label={
+                                t("foundDocument.clearDocumentNumber")
+                            }
+
                         >
+
                             ×
+
                         </button>
 
                     )}
@@ -211,13 +590,15 @@ function FoundDocument() {
                 </div>
 
 
-                {/* LIEU */}
+                {/* =====================================
+                    LIEU
+                ===================================== */}
 
                 <label>
 
                     <FaMapMarkerAlt />
 
-                    Lieu de découverte
+                    {t("foundDocument.placeFound")}
 
                 </label>
 
@@ -225,26 +606,46 @@ function FoundDocument() {
                 <div className="input-with-clear">
 
                     <input
+
                         type="text"
+
                         name="place_found"
+
                         value={formData.place_found}
+
                         onChange={handleChange}
-                        placeholder="Lieu où le document a été trouvé"
+
+                        placeholder={
+                            t(
+                                "foundDocument.placeFoundPlaceholder"
+                            )
+                        }
+
                         required
+
                     />
 
 
                     {formData.place_found && (
 
                         <button
+
                             type="button"
+
                             className="clear-field"
+
                             onClick={() =>
                                 clearField("place_found")
                             }
-                            aria-label="Effacer le lieu"
+
+                            aria-label={
+                                t("foundDocument.clearPlace")
+                            }
+
                         >
+
                             ×
+
                         </button>
 
                     )}
@@ -252,13 +653,15 @@ function FoundDocument() {
                 </div>
 
 
-                {/* DATE */}
+                {/* =====================================
+                    DATE
+                ===================================== */}
 
                 <label>
 
                     <FaCalendarAlt />
 
-                    Date de découverte
+                    {t("foundDocument.dateFound")}
 
                 </label>
 
@@ -266,25 +669,40 @@ function FoundDocument() {
                 <div className="input-with-clear">
 
                     <input
+
                         type="date"
+
                         name="date_found"
+
                         value={formData.date_found}
+
                         onChange={handleChange}
+
                         required
+
                     />
 
 
                     {formData.date_found && (
 
                         <button
+
                             type="button"
+
                             className="clear-field"
+
                             onClick={() =>
                                 clearField("date_found")
                             }
-                            aria-label="Effacer la date"
+
+                            aria-label={
+                                t("foundDocument.clearDate")
+                            }
+
                         >
+
                             ×
+
                         </button>
 
                     )}
@@ -292,13 +710,15 @@ function FoundDocument() {
                 </div>
 
 
-                {/* BOUTON */}
+                {/* =====================================
+                    BOUTON
+                ===================================== */}
 
                 <button type="submit">
 
                     <FaBoxOpen />
 
-                    Enregistrer la trouvaille
+                    {t("foundDocument.submit")}
 
                 </button>
 

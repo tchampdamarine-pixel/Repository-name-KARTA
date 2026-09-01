@@ -6,10 +6,14 @@ import {
     FaSave
 } from "react-icons/fa";
 
+import { useTranslation } from "react-i18next";
+
 import "../styles/profile.css";
 
 
 function Profile() {
+
+    const { t } = useTranslation();
 
 
     const [profile, setProfile] = useState({
@@ -156,7 +160,7 @@ function Profile() {
 
 
             alert(
-                "Profil mis à jour avec succès"
+                t("profile.success")
             );
 
 
@@ -175,7 +179,19 @@ function Profile() {
 
     if (loading) {
 
-        return <h2>Chargement...</h2>;
+        return (
+
+            <div className="profile-container">
+
+                <h2>
+
+                    {t("profile.loading")}
+
+                </h2>
+
+            </div>
+
+        );
 
     }
 
@@ -193,7 +209,7 @@ function Profile() {
 
                 <FaUser />
 
-                Mon Profil
+                {t("profile.title")}
 
             </h1>
 
@@ -206,7 +222,7 @@ function Profile() {
                 ===================================== */}
 
                 <label>
-                    Nom
+                    {t("profile.lastName")}
                 </label>
 
 
@@ -237,7 +253,7 @@ function Profile() {
                                 clearField("nom")
                             }
 
-                            aria-label="Effacer le nom"
+                            aria-label={t("profile.clearLastName")}
 
                         >
 
@@ -255,7 +271,7 @@ function Profile() {
                 ===================================== */}
 
                 <label>
-                    Prénom
+                    {t("profile.firstName")}
                 </label>
 
 
@@ -286,7 +302,7 @@ function Profile() {
                                 clearField("prenom")
                             }
 
-                            aria-label="Effacer le prénom"
+                            aria-label={t("profile.clearFirstName")}
 
                         >
 
@@ -304,7 +320,7 @@ function Profile() {
                 ===================================== */}
 
                 <label>
-                    Email
+                    {t("profile.email")}
                 </label>
 
 
@@ -324,7 +340,7 @@ function Profile() {
                 ===================================== */}
 
                 <label>
-                    Téléphone
+                    {t("profile.phone")}
                 </label>
 
 
@@ -355,7 +371,7 @@ function Profile() {
                                 clearField("telephone")
                             }
 
-                            aria-label="Effacer le téléphone"
+                            aria-label={t("profile.clearPhone")}
 
                         >
 
@@ -376,7 +392,7 @@ function Profile() {
 
                     <FaSave />
 
-                    Enregistrer
+                    {t("profile.save")}
 
                 </button>
 
@@ -392,4 +408,3 @@ function Profile() {
 
 
 export default Profile;
-

@@ -468,3 +468,264 @@ font-size:14px;
 
 
 }
+/* =========================================
+   DARK MODE - ADMIN / MY MATCHES KARTA
+========================================= */
+
+
+/* =========================================
+   PAGE
+========================================= */
+
+body.dark-mode .admin-dashboard {
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f1117,
+            #111827
+        );
+
+    color: #f5f5f5;
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+body.dark-mode .admin-header {
+
+    background: #1f2937;
+
+    color: #f5f5f5;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35);
+
+}
+
+
+body.dark-mode .admin-header h1 {
+
+    color: #93c5fd;
+
+}
+
+
+body.dark-mode .admin-header p {
+
+    color: #cbd5e1;
+
+}
+
+
+/* =========================================
+   CARTES
+========================================= */
+
+body.dark-mode .admin-card {
+
+    background: #1f2937;
+
+    color: #f5f5f5;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.35);
+
+}
+
+
+body.dark-mode .admin-card:hover {
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.45);
+
+}
+
+
+body.dark-mode .admin-card svg {
+
+    color: #a78bfa;
+
+}
+
+
+body.dark-mode .admin-card h3 {
+
+    color: #cbd5e1;
+
+}
+
+
+body.dark-mode .admin-card strong {
+
+    color: #f9fafb;
+
+}
+
+
+/* =========================================
+   MY MATCHES
+========================================= */
+
+body.dark-mode .matches-list .admin-card {
+
+    background: #1f2937;
+
+    border: 1px solid #374151;
+
+}
+
+
+body.dark-mode .matches-list h2 {
+
+    color: #93c5fd;
+
+}
+
+
+body.dark-mode .matches-list h2 svg {
+
+    color: #a78bfa;
+
+}
+
+
+body.dark-mode .matches-list p {
+
+    color: #d1d5db;
+
+}
+
+
+body.dark-mode .matches-list p strong {
+
+    color: #f3f4f6;
+
+}
+
+
+body.dark-mode .matches-list p svg {
+
+    color: #4ade80;
+
+}
+
+
+/* =========================================
+   AUCUNE CORRESPONDANCE
+========================================= */
+
+body.dark-mode .matches-list .admin-card:only-child {
+
+    color: #cbd5e1;
+
+}
+
+
+/* =========================================
+   TABLEAU
+========================================= */
+
+body.dark-mode .recent-documents {
+
+    background: #1f2937;
+
+    color: #f5f5f5;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.35);
+
+}
+
+
+body.dark-mode .recent-documents h2 {
+
+    color: #93c5fd;
+
+}
+
+
+body.dark-mode .recent-documents th {
+
+    background: #312e81;
+
+    color: white;
+
+}
+
+
+body.dark-mode .recent-documents td {
+
+    color: #d1d5db;
+
+    border-bottom-color: #374151;
+
+}
+
+
+/* =========================================
+   ADMIN STATS
+========================================= */
+
+body.dark-mode .admin-stats .icon {
+
+    color: #a78bfa;
+
+}
+
+
+/* =========================================
+   SCROLLBAR TABLEAU
+========================================= */
+
+body.dark-mode .recent-documents::-webkit-scrollbar {
+
+    height: 8px;
+
+}
+
+
+body.dark-mode .recent-documents::-webkit-scrollbar-track {
+
+    background: #111827;
+
+}
+
+
+body.dark-mode .recent-documents::-webkit-scrollbar-thumb {
+
+    background: #4b5563;
+
+    border-radius: 10px;
+
+}
+
+
+body.dark-mode .recent-documents::-webkit-scrollbar-thumb:hover {
+
+    background: #6b7280;
+
+}
+
+
+/* =========================================
+   RESPONSIVE DARK MODE
+========================================= */
+
+@media (max-width: 600px) {
+
+    body.dark-mode .admin-dashboard {
+
+        background:
+            linear-gradient(
+                135deg,
+                #0f1117,
+                #111827
+            );
+
+    }
+
+}
